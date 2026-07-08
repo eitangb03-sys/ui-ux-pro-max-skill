@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MERIDIAN — Swiss Haute Horlogerie</title>
-  <meta name="description" content="Meridian crafts limited-series mechanical timepieces. Discover the Calibre Collection — hand-finished movements, sapphire crystal, five-year warranty.">
+  <title>LA POEDGAR — Swiss Haute Horlogerie</title>
+  <meta name="description" content="La Poedgar crafts limited-series mechanical timepieces. Discover the Calibre Collection — hand-finished movements, sapphire crystal, five-year warranty.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     /* ===== Design tokens (UI/UX Pro Max: luxury e-commerce system) ===== */
     :root {
@@ -27,6 +28,8 @@
       --tracking-wide: 0.14em;
       --tracking-wider: 0.22em;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-luxe: cubic-bezier(0.65, 0, 0.15, 1);
+      --intro-delay: 2.15s;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,6 +41,7 @@
       color: var(--color-ink-deep);
       background: var(--color-background);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     img, svg { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
@@ -60,36 +64,118 @@
       text-transform: uppercase;
       margin-bottom: var(--space-2);
     }
-    .on-dark .eyebrow, .eyebrow.on-dark { color: var(--color-accent-light); }
+    .eyebrow.on-dark { color: var(--color-accent-light); }
 
-    h1, h2, h3.display { font-family: var(--font-display); font-weight: 500; }
+    h1, h2 { font-family: var(--font-display); font-weight: 500; }
 
     .hairline {
       height: 1px; width: 160px; margin: 0 auto;
       background: linear-gradient(90deg, transparent, rgba(161, 98, 7, 0.6), transparent);
+      transform: scaleX(0);
+      transition: transform 1s var(--ease-luxe) 0.3s;
     }
+    .visible .hairline, .hairline.visible { transform: scaleX(1); }
 
     .skip-link {
-      position: absolute; left: -9999px; top: 12px; z-index: 100;
+      position: absolute; left: -9999px; top: 12px; z-index: 300;
       background: var(--color-accent); color: #fff;
       padding: 10px 18px; font-size: 14px; font-weight: 600;
     }
     .skip-link:focus { left: 12px; }
 
+    /* ===== Scroll progress ===== */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90;
+      background: linear-gradient(90deg, #8A5406, #D4A93C, #F0DFAE);
+      transform-origin: left; transform: scaleX(0);
+    }
+
+    /* ===== Custom cursor ===== */
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 250;
+      pointer-events: none; border-radius: 50%;
+      opacity: 0; transform: translate(-100px, -100px);
+    }
+    .cursor-dot { width: 6px; height: 6px; background: var(--color-accent-light); }
+    .cursor-ring {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(212, 169, 60, 0.75);
+      transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
+    html.cursor-on.cursor-hover .cursor-ring {
+      width: 58px; height: 58px;
+      background: rgba(212, 169, 60, 0.12);
+      border-color: var(--color-accent-light);
+    }
+    html.cursor-on.cursor-hidden .cursor-dot, html.cursor-on.cursor-hidden .cursor-ring { opacity: 0; }
+    @media (pointer: fine) {
+      html.cursor-on body, html.cursor-on a, html.cursor-on button { cursor: none; }
+      html.cursor-on input { cursor: auto; }
+    }
+
+    /* ===== Preloader ===== */
+    .loader {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--color-ink-deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: var(--space-3);
+      animation: loader-exit 0.8s var(--ease-luxe) 1.9s forwards;
+    }
+    @keyframes loader-exit { to { transform: translateY(-101%); visibility: hidden; } }
+    .loader-brand { display: flex; overflow: hidden; }
+    .loader-brand span {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 48px); font-weight: 600;
+      letter-spacing: var(--tracking-wider); color: #fff;
+      transform: translateY(130%);
+      animation: letter-in 0.65s var(--ease-out) forwards;
+    }
+    .loader-brand span:nth-child(1)  { animation-delay: 0.10s; }
+    .loader-brand span:nth-child(2)  { animation-delay: 0.16s; }
+    .loader-brand span:nth-child(3)  { animation-delay: 0.22s; }
+    .loader-brand span:nth-child(4)  { animation-delay: 0.28s; }
+    .loader-brand span:nth-child(5)  { animation-delay: 0.34s; }
+    .loader-brand span:nth-child(6)  { animation-delay: 0.40s; }
+    .loader-brand span:nth-child(7)  { animation-delay: 0.46s; }
+    .loader-brand span:nth-child(8)  { animation-delay: 0.52s; }
+    .loader-brand span:nth-child(9)  { animation-delay: 0.58s; }
+    .loader-brand span:nth-child(10) { animation-delay: 0.64s; }
+    @keyframes letter-in { to { transform: translateY(0); } }
+    .loader-line {
+      height: 1px; width: 0;
+      background: linear-gradient(90deg, transparent, var(--color-accent-light), transparent);
+      animation: line-grow 0.7s var(--ease-luxe) 1.0s forwards;
+    }
+    @keyframes line-grow { to { width: 200px; } }
+    .loader-sub {
+      color: #A8A29E; font-size: 11px; letter-spacing: var(--tracking-wider); text-transform: uppercase;
+      opacity: 0; animation: fade-in 0.6s ease 1.25s forwards;
+    }
+    @keyframes fade-in { to { opacity: 1; } }
+
     /* ===== Buttons ===== */
     .btn {
-      display: inline-block;
+      position: relative; display: inline-block; overflow: hidden;
       font-size: 13px; font-weight: 600;
       letter-spacing: var(--tracking-wide); text-transform: uppercase;
       padding: 15px 32px; border-radius: 2px; border: none;
-      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: box-shadow 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+      will-change: transform;
     }
     .btn-gold {
       color: #fff;
       background: linear-gradient(135deg, #B47B12 0%, #A16207 60%, #8A5406 100%);
     }
-    .btn-gold:hover { box-shadow: 0 12px 28px -8px rgba(161, 98, 7, 0.55); transform: translateY(-1px); }
-    .btn-gold:active { transform: translateY(0) scale(0.98); }
+    .btn-gold::after {
+      content: ''; position: absolute; top: 0; bottom: 0; left: -80%; width: 50%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s var(--ease-luxe);
+    }
+    .btn-gold:hover::after { left: 130%; }
+    .btn-gold:hover { box-shadow: 0 14px 32px -8px rgba(161, 98, 7, 0.6); }
+    .btn-gold:active { transform: scale(0.97); }
     .btn-ghost { color: #E7E5E4; border: 1px solid #57534E; background: transparent; }
     .btn-ghost:hover { color: var(--color-accent-light); border-color: var(--color-accent-light); }
 
@@ -100,23 +186,32 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.45s var(--ease-luxe);
     }
+    .site-header.nav-hidden { transform: translateY(-100%); }
     .nav {
       max-width: 1152px; margin: 0 auto; height: 64px; padding: 0 var(--space-3);
       display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
     }
     .brand {
-      font-family: var(--font-display); font-size: 24px; font-weight: 600;
-      letter-spacing: var(--tracking-wider); color: #fff;
+      font-family: var(--font-display); font-size: 22px; font-weight: 600;
+      letter-spacing: var(--tracking-wider); color: #fff; white-space: nowrap;
     }
     .nav-links { display: none; align-items: center; gap: var(--space-5); }
     .nav-links a {
-      display: inline-block; padding: 8px 0;
+      position: relative; display: inline-block; padding: 8px 0;
       color: #D6D3D1; font-size: 13px; font-weight: 500;
       letter-spacing: var(--tracking-wide); text-transform: uppercase;
       transition: color 0.2s ease;
     }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+      background: var(--color-accent-light);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.35s var(--ease-luxe);
+    }
     .nav-links a:hover { color: var(--color-accent-light); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
     .nav .btn { padding: 11px 20px; }
     @media (min-width: 768px) { .nav-links { display: flex; } }
 
@@ -125,7 +220,7 @@
       position: relative; overflow: hidden;
       background: var(--color-ink-deep); color: #fff;
     }
-    .hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
     .hero-glow-1 {
       top: -160px; right: -160px; width: 560px; height: 560px; opacity: 0.25;
       background: radial-gradient(circle, rgba(212, 169, 60, 0.5) 0%, transparent 65%);
@@ -141,6 +236,8 @@
     }
     @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1fr; padding-top: 176px; } }
     .hero h1 { font-size: clamp(44px, 7vw, 72px); line-height: 1.05; margin-bottom: var(--space-3); }
+    .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+    .hero h1 .w { display: inline-block; }
     .hero h1 em { color: var(--color-accent-light); }
     .hero-copy { color: #D6D3D1; font-size: 18px; max-width: 26em; margin-bottom: var(--space-5); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -154,31 +251,66 @@
       text-transform: uppercase; margin-bottom: 4px;
     }
     .hero-stats dd { font-family: var(--font-display); font-size: 24px; }
-    .hero-visual { display: flex; justify-content: center; }
+    .hero-visual { display: flex; justify-content: center; perspective: 900px; }
     .glass-ring {
       padding: clamp(40px, 5vw, 56px); border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      will-change: transform;
     }
-    .hero-watch { width: clamp(240px, 30vw, 320px); height: auto; }
+    .hero-watch { width: clamp(240px, 30vw, 320px); height: auto; animation: watch-float 7s ease-in-out 3.2s infinite; }
+    @keyframes watch-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
 
-    /* ===== Press bar ===== */
+    /* Hero intro choreography (plays once the loader curtain lifts) */
+    html.js .hero .eyebrow,
+    html.js .hero-copy, html.js .hero-ctas, html.js .hero-stats {
+      opacity: 0; animation: rise-in 0.8s var(--ease-out) forwards;
+    }
+    html.js .hero .eyebrow  { animation-delay: var(--intro-delay); }
+    html.js .hero-copy      { animation-delay: calc(var(--intro-delay) + 0.45s); }
+    html.js .hero-ctas      { animation-delay: calc(var(--intro-delay) + 0.60s); }
+    html.js .hero-stats     { animation-delay: calc(var(--intro-delay) + 0.75s); }
+    html.js .hero h1 .w {
+      transform: translateY(115%);
+      animation: word-in 0.85s var(--ease-luxe) forwards;
+    }
+    html.js .hero h1 .w:nth-of-type(1) { animation-delay: calc(var(--intro-delay) + 0.05s); }
+    html.js .hero h1 .w:nth-of-type(2) { animation-delay: calc(var(--intro-delay) + 0.15s); }
+    html.js .hero h1 .line:nth-child(2) .w:nth-of-type(1) { animation-delay: calc(var(--intro-delay) + 0.25s); }
+    html.js .hero h1 .line:nth-child(2) .w:nth-of-type(2) { animation-delay: calc(var(--intro-delay) + 0.35s); }
+    html.js .hero-visual {
+      opacity: 0; animation: watch-in 1.1s var(--ease-luxe) forwards;
+      animation-delay: calc(var(--intro-delay) + 0.25s);
+    }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes word-in { to { transform: translateY(0); } }
+    @keyframes watch-in { from { opacity: 0; transform: scale(0.9) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    /* ===== Press marquee ===== */
     .press {
       background: var(--color-primary); color: #A8A29E;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
     }
-    .press-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-      column-gap: var(--space-5); row-gap: var(--space-1);
-      padding: var(--space-3) 0;
-      font-size: 12px; font-weight: 500; letter-spacing: var(--tracking-wider); text-transform: uppercase;
+    .marquee { padding: var(--space-3) 0; }
+    .marquee-track {
+      display: flex; align-items: center; width: max-content;
+      animation: marquee 26s linear infinite;
     }
-    .press-name {
-      font-family: var(--font-display); font-style: italic; font-size: 17px;
-      letter-spacing: 0; text-transform: none; color: #D6D3D1;
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .press-set {
+      display: flex; align-items: center; gap: var(--space-6);
+      padding-right: var(--space-6); flex-shrink: 0;
     }
+    .press-label { font-size: 12px; font-weight: 500; letter-spacing: var(--tracking-wider); text-transform: uppercase; }
+    .press-name { font-family: var(--font-display); font-style: italic; font-size: 17px; color: #D6D3D1; white-space: nowrap; }
+    .press-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
 
     /* ===== Sections ===== */
     .section { padding: var(--space-7) 0; }
@@ -186,7 +318,7 @@
     .section-head h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: var(--space-2); }
 
     /* ===== Collection cards ===== */
-    .card-grid { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+    .card-grid { display: grid; gap: var(--space-3); grid-template-columns: 1fr; perspective: 1200px; }
     @media (min-width: 640px)  { .card-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
     .watch-card {
@@ -194,14 +326,19 @@
       background: var(--color-surface);
       border: 1px solid var(--color-border); border-radius: 2px;
       padding: var(--space-4) var(--space-3);
-      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.5s var(--ease-out);
+      transform-style: preserve-3d;
+      will-change: transform;
     }
-    .watch-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(28, 25, 23, 0.25); }
-    .watch-card:hover .watch-svg { transform: scale(1.04) rotate(-2deg); }
+    .watch-card:hover {
+      box-shadow: 0 30px 60px -18px rgba(28, 25, 23, 0.3), 0 0 0 1px rgba(161, 98, 7, 0.25);
+      border-color: rgba(161, 98, 7, 0.4);
+    }
+    .watch-card:hover .watch-svg { transform: translateZ(36px) scale(1.06) rotate(-3deg); }
     .watch-figure { display: flex; justify-content: center; padding: var(--space-3) 0 var(--space-4); }
-    .watch-svg { width: 144px; height: 144px; transition: transform 0.4s var(--ease-out); }
+    .watch-svg { width: 144px; height: 144px; transition: transform 0.5s var(--ease-out); }
     .watch-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 4px; }
-    .watch-card p { color: var(--color-secondary); font-size: 14px; margin-bottom: var(--space-2); }
+    .watch-card > p { color: var(--color-secondary); font-size: 14px; margin-bottom: var(--space-2); }
     .card-foot {
       margin-top: auto; padding-top: var(--space-2);
       border-top: 1px solid var(--color-border);
@@ -212,9 +349,9 @@
       background: none; border: none; padding: 10px 0;
       color: var(--color-accent); font-size: 12px; font-weight: 600;
       letter-spacing: var(--tracking-wide); text-transform: uppercase;
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, letter-spacing 0.3s var(--ease-out);
     }
-    .link-view:hover { color: var(--color-ink-deep); }
+    .link-view:hover { color: var(--color-ink-deep); letter-spacing: 0.24em; }
 
     /* ===== Craft ===== */
     .craft { background: var(--color-sand); }
@@ -230,8 +367,11 @@
     .movement-panel {
       background: var(--color-ink-deep); border-radius: 2px;
       padding: clamp(40px, 6vw, 56px); display: flex; justify-content: center;
+      overflow: hidden;
     }
     .movement-panel svg { width: 100%; max-width: 384px; }
+    .gear-spin { transform-origin: 78px 88px; animation: gear-turn 24s linear infinite; }
+    @keyframes gear-turn { to { transform: rotate(360deg); } }
 
     /* ===== Heritage ===== */
     .heritage { background: var(--color-ink-deep); color: #fff; text-align: center; }
@@ -250,8 +390,8 @@
     .cite-role { display: block; color: #A8A29E; font-size: 14px; margin-top: 4px; }
     .heritage .hairline { margin-top: var(--space-6); }
     .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
-    .stat-row p:first-child { font-family: var(--font-display); font-size: 40px; color: var(--color-accent-light); font-variant-numeric: tabular-nums; }
-    .stat-row p:last-child { color: #A8A29E; font-size: 12px; letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-top: 4px; }
+    .stat-num { font-family: var(--font-display); font-size: 40px; color: var(--color-accent-light); font-variant-numeric: tabular-nums; }
+    .stat-label { color: #A8A29E; font-size: 12px; letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-top: 4px; }
 
     /* ===== Newsletter ===== */
     .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
@@ -265,10 +405,10 @@
       font-family: var(--font-body); font-size: 16px;
       background: var(--color-surface);
       border: 1px solid var(--color-border); border-radius: 2px;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .field input::placeholder { color: #A8A29E; }
-    .field input:focus { border-color: var(--color-accent); }
+    .field input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(161, 98, 7, 0.12); }
     .field small { display: block; color: var(--color-secondary); font-size: 12px; margin-top: 8px; }
     .signup .btn { height: 52px; padding-top: 0; padding-bottom: 0; line-height: 52px; flex-shrink: 0; }
 
@@ -299,37 +439,67 @@
     @media (min-width: 640px) { .footer-legal .container { flex-direction: row; } }
     .footer-legal .cities { letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 
-    /* ===== Motion ===== */
-    .reveal {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    /* ===== Scroll reveals ===== */
+    html.js .reveal {
+      opacity: 0; transform: translateY(34px);
+      filter: blur(6px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    html.js .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+    html.js .reveal-wipe {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1s var(--ease-luxe);
+    }
+    html.js .reveal-wipe.visible { clip-path: inset(0 0 0% 0); }
+
     @keyframes slow-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .sweep-second { transform-origin: 100px 100px; animation: slow-sweep 60s linear infinite; }
 
+    /* ===== Reduced motion: everything readable instantly, nothing moves ===== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .watch-card, .watch-svg, .btn { transition: none; }
-      .sweep-second { animation: none; }
+      .loader { display: none; }
+      html.js .hero .eyebrow, html.js .hero-copy, html.js .hero-ctas,
+      html.js .hero-stats, html.js .hero-visual { opacity: 1; animation: none; }
+      html.js .hero h1 .w { transform: none; animation: none; }
+      html.js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      html.js .reveal-wipe { clip-path: none; transition: none; }
+      .hairline { transform: scaleX(1); transition: none; }
+      .sweep-second, .hero-watch, .gear-spin { animation: none; }
+      .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .press-set:last-child { display: none; }
+      .watch-card, .watch-svg, .btn, .site-header { transition: none; }
+      .cursor-dot, .cursor-ring { display: none; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-brand">
+      <span>L</span><span>A</span><span>&nbsp;</span><span>P</span><span>O</span><span>E</span><span>D</span><span>G</span><span>A</span><span>R</span>
+    </div>
+    <div class="loader-line"></div>
+    <p class="loader-sub">Haute Horlogerie · Genève</p>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <!-- ===== NAV ===== -->
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
-      <a href="#" class="brand">MERIDIAN</a>
+      <a href="#" class="brand">LA POEDGAR</a>
       <ul class="nav-links">
         <li><a href="#collection">Collection</a></li>
         <li><a href="#craft">Craftsmanship</a></li>
         <li><a href="#heritage">Heritage</a></li>
       </ul>
-      <a href="#collection" class="btn btn-gold">Shop Now</a>
+      <a href="#collection" class="btn btn-gold" data-magnetic>Shop Now</a>
     </nav>
   </header>
 
@@ -337,16 +507,19 @@
 
     <!-- ===== HERO ===== -->
     <section class="hero">
-      <div class="hero-glow-1" aria-hidden="true"></div>
-      <div class="hero-glow-2" aria-hidden="true"></div>
+      <div class="hero-glow-1" data-parallax="0.18" aria-hidden="true"></div>
+      <div class="hero-glow-2" data-parallax="-0.12" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <p class="eyebrow on-dark">Est. 1948 · Geneva</p>
-          <h1>Time, mastered<br><em>by hand.</em></h1>
-          <p class="hero-copy">Each Meridian timepiece is assembled by a single watchmaker over 400 hours — a mechanical heirloom built for the next century.</p>
+          <h1 aria-label="Time, mastered by hand.">
+            <span class="line" aria-hidden="true"><span class="w">Time,</span> <span class="w">mastered</span></span>
+            <span class="line" aria-hidden="true"><em><span class="w">by</span> <span class="w">hand.</span></em></span>
+          </h1>
+          <p class="hero-copy">Each La Poedgar timepiece is assembled by a single watchmaker over 400 hours — a mechanical heirloom built for the next century.</p>
           <div class="hero-ctas">
-            <a href="#collection" class="btn btn-gold">Explore the Collection</a>
-            <a href="#craft" class="btn btn-ghost">Our Craft</a>
+            <a href="#collection" class="btn btn-gold" data-magnetic>Explore the Collection</a>
+            <a href="#craft" class="btn btn-ghost" data-magnetic>Our Craft</a>
           </div>
           <dl class="hero-stats">
             <div><dt>Movement</dt><dd>In-house</dd></div>
@@ -355,8 +528,8 @@
           </dl>
         </div>
         <div class="hero-visual" aria-hidden="true">
-          <div class="glass-ring">
-            <svg class="hero-watch" viewBox="0 0 200 200" role="img" aria-label="Meridian Calibre One watch with black dial and gold indices">
+          <div class="glass-ring" data-tilt data-tilt-max="7">
+            <svg class="hero-watch" viewBox="0 0 200 200" role="img" aria-label="La Poedgar Calibre One watch with black dial and gold indices">
               <defs>
                 <linearGradient id="caseGold" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#E8C767"/><stop offset="50%" stop-color="#A16207"/><stop offset="100%" stop-color="#7A4B05"/>
@@ -378,7 +551,7 @@
                 <line x1="61" y1="167.6" x2="67" y2="157.2"/><line x1="32.4" y1="139" x2="42.8" y2="133"/>
                 <line x1="32.4" y1="61" x2="42.8" y2="67"/><line x1="61" y1="32.4" x2="67" y2="42.8"/>
               </g>
-              <text x="100" y="64" text-anchor="middle" fill="#D4A93C" font-family="Georgia, serif" font-size="11" letter-spacing="3">MERIDIAN</text>
+              <text x="100" y="64" text-anchor="middle" fill="#D4A93C" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.5">LA POEDGAR</text>
               <text x="100" y="146" text-anchor="middle" fill="#8C7A4E" font-family="Georgia, serif" font-size="7" letter-spacing="2">AUTOMATIC</text>
               <line x1="100" y1="100" x2="70" y2="76" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
               <line x1="100" y1="100" x2="126" y2="140" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
@@ -390,14 +563,29 @@
       </div>
     </section>
 
-    <!-- ===== PRESS BAR ===== -->
+    <!-- ===== PRESS MARQUEE ===== -->
     <section class="press" aria-label="Press mentions">
-      <div class="container press-row">
-        <span>Featured in</span>
-        <span class="press-name">Hodinkee</span>
-        <span class="press-name">Revolution</span>
-        <span class="press-name">Monochrome</span>
-        <span class="press-name">GQ Watches</span>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="press-set">
+            <span class="press-label">Featured in</span>
+            <span class="press-name">Hodinkee</span><span class="press-dot"></span>
+            <span class="press-name">Revolution</span><span class="press-dot"></span>
+            <span class="press-name">Monochrome</span><span class="press-dot"></span>
+            <span class="press-name">GQ Watches</span><span class="press-dot"></span>
+            <span class="press-name">Worn &amp; Wound</span><span class="press-dot"></span>
+            <span class="press-name">Fratello</span><span class="press-dot"></span>
+          </div>
+          <div class="press-set" aria-hidden="true">
+            <span class="press-label">Featured in</span>
+            <span class="press-name">Hodinkee</span><span class="press-dot"></span>
+            <span class="press-name">Revolution</span><span class="press-dot"></span>
+            <span class="press-name">Monochrome</span><span class="press-dot"></span>
+            <span class="press-name">GQ Watches</span><span class="press-dot"></span>
+            <span class="press-name">Worn &amp; Wound</span><span class="press-dot"></span>
+            <span class="press-name">Fratello</span><span class="press-dot"></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -411,7 +599,7 @@
         </div>
 
         <div class="card-grid">
-          <article class="watch-card reveal">
+          <article class="watch-card reveal" data-tilt data-tilt-max="9">
             <div class="watch-figure">
               <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre One — gold case, black dial">
                 <circle cx="100" cy="100" r="92" fill="url(#caseGold)"/>
@@ -430,7 +618,7 @@
             </div>
           </article>
 
-          <article class="watch-card reveal" style="transition-delay: 60ms;">
+          <article class="watch-card reveal" data-tilt data-tilt-max="9" style="transition-delay: 80ms;">
             <div class="watch-figure">
               <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Azur — steel case, deep blue dial">
                 <defs>
@@ -453,7 +641,7 @@
             </div>
           </article>
 
-          <article class="watch-card reveal" style="transition-delay: 120ms;">
+          <article class="watch-card reveal" data-tilt data-tilt-max="9" style="transition-delay: 160ms;">
             <div class="watch-figure">
               <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Blanc — steel case, porcelain white dial">
                 <circle cx="100" cy="100" r="92" fill="url(#caseSteel)"/>
@@ -472,7 +660,7 @@
             </div>
           </article>
 
-          <article class="watch-card reveal" style="transition-delay: 180ms;">
+          <article class="watch-card reveal" data-tilt data-tilt-max="9" style="transition-delay: 240ms;">
             <div class="watch-figure">
               <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Verde — rose gold case, forest green dial">
                 <defs>
@@ -504,7 +692,7 @@
         <div class="reveal">
           <p class="eyebrow">Craftsmanship</p>
           <h2>400 hours.<br>One watchmaker.<br><em>Zero shortcuts.</em></h2>
-          <p class="craft-intro">From the first mainspring coil to the final chamfered bridge, every Meridian movement passes through a single pair of hands. We believe accountability is the soul of accuracy.</p>
+          <p class="craft-intro">From the first mainspring coil to the final chamfered bridge, every La Poedgar movement passes through a single pair of hands. We believe accountability is the soul of accuracy.</p>
           <ul class="craft-list">
             <li>
               <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
@@ -520,22 +708,24 @@
             </li>
           </ul>
         </div>
-        <div class="reveal" style="transition-delay: 100ms;">
+        <div class="reveal reveal-wipe" style="transition-delay: 120ms;">
           <figure class="movement-panel">
             <svg viewBox="0 0 200 200" role="img" aria-label="Exploded view of a mechanical watch movement with gears and balance wheel">
               <defs>
                 <linearGradient id="gearGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D4A93C"/><stop offset="100%" stop-color="#8A5406"/></linearGradient>
               </defs>
               <circle cx="100" cy="100" r="90" fill="none" stroke="#44403C" stroke-width="1" stroke-dasharray="3 5"/>
-              <g fill="url(#gearGold)">
-                <circle cx="78" cy="88" r="30" opacity="0.9"/>
-                <g stroke="url(#gearGold)" stroke-width="8">
-                  <line x1="78" y1="52" x2="78" y2="124"/><line x1="42" y1="88" x2="114" y2="88"/>
-                  <line x1="53" y1="63" x2="103" y2="113"/><line x1="103" y1="63" x2="53" y2="113"/>
+              <g class="gear-spin">
+                <g fill="url(#gearGold)">
+                  <circle cx="78" cy="88" r="30" opacity="0.9"/>
+                  <g stroke="url(#gearGold)" stroke-width="8">
+                    <line x1="78" y1="52" x2="78" y2="124"/><line x1="42" y1="88" x2="114" y2="88"/>
+                    <line x1="53" y1="63" x2="103" y2="113"/><line x1="103" y1="63" x2="53" y2="113"/>
+                  </g>
                 </g>
+                <circle cx="78" cy="88" r="20" fill="#0C0A09"/>
+                <circle cx="78" cy="88" r="6" fill="url(#gearGold)"/>
               </g>
-              <circle cx="78" cy="88" r="20" fill="#0C0A09"/>
-              <circle cx="78" cy="88" r="6" fill="url(#gearGold)"/>
               <g fill="none" stroke="#A8A29E" stroke-width="2">
                 <circle cx="134" cy="70" r="18"/><circle cx="134" cy="70" r="10"/>
                 <line x1="134" y1="52" x2="134" y2="88"/><line x1="116" y1="70" x2="152" y2="70"/>
@@ -546,7 +736,7 @@
               <circle cx="128" cy="132" r="4" fill="#D4A93C"/>
               <g stroke="#57534E" stroke-width="1.5"><line x1="60" y1="150" x2="96" y2="150"/><line x1="60" y1="150" x2="60" y2="142"/><line x1="96" y1="150" x2="96" y2="142"/></g>
             </svg>
-            <figcaption class="sr-only">Calibre M-01 movement architecture</figcaption>
+            <figcaption class="sr-only">Calibre LP-01 movement architecture</figcaption>
           </figure>
         </div>
       </div>
@@ -556,16 +746,16 @@
     <section id="heritage" class="section heritage">
       <div class="container heritage-inner reveal">
         <svg class="quote-mark" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 8C7 8 5 10 5 12.5S7 17 9.5 17c.4 0 .8-.05 1.17-.15C10.1 18.3 9 19.3 7.5 19.8l.6 1.7C11.2 20.4 13 17.7 13 14.5V13c0-2.76-1.57-5-3.5-5zm9 0C16 8 14 10 14 12.5S16 17 18.5 17c.4 0 .8-.05 1.17-.15-.57 1.45-1.67 2.45-3.17 2.95l.6 1.7C20.2 20.4 22 17.7 22 14.5V13c0-2.76-1.57-5-3.5-5z"/></svg>
-        <blockquote>A Meridian is not bought for oneself. It is borrowed from a grandchild not yet born.</blockquote>
+        <blockquote>A La Poedgar is not bought for oneself. It is borrowed from a grandchild not yet born.</blockquote>
         <cite>
           <span class="cite-name">Élise Marchand</span>
           <span class="cite-role">Master Watchmaker, 3rd generation</span>
         </cite>
         <div class="hairline"></div>
         <div class="stat-row">
-          <div><p>77</p><p>Years of craft</p></div>
-          <div><p>14</p><p>Master watchmakers</p></div>
-          <div><p>96%</p><p>Owners keep for life</p></div>
+          <div><p class="stat-num" data-count="77">77</p><p class="stat-label">Years of craft</p></div>
+          <div><p class="stat-num" data-count="14">14</p><p class="stat-label">Master watchmakers</p></div>
+          <div><p class="stat-num" data-count="96" data-suffix="%">96%</p><p class="stat-label">Owners keep for life</p></div>
         </div>
       </div>
     </section>
@@ -582,7 +772,7 @@
             <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" aria-describedby="email-help">
             <small id="email-help">One email per release. No marketing noise.</small>
           </div>
-          <button type="submit" class="btn btn-gold">Join</button>
+          <button type="submit" class="btn btn-gold" data-magnetic>Join</button>
         </form>
       </div>
     </section>
@@ -592,7 +782,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <span class="brand">MERIDIAN</span>
+        <span class="brand">LA POEDGAR</span>
         <p>Haute horlogerie from Geneva since 1948. Twelve hundred watches a year — never one more.</p>
       </div>
       <nav aria-label="Footer — Maison">
@@ -614,28 +804,148 @@
     </div>
     <div class="footer-legal">
       <div class="container">
-        <p>© 2026 Meridian Horlogerie SA. Demo site generated with UI/UX Pro Max.</p>
+        <p>© 2026 La Poedgar Horlogerie SA. Demo site generated with UI/UX Pro Max.</p>
         <p class="cities">Geneva · London · Tokyo</p>
       </div>
     </div>
   </footer>
 
   <script>
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targets = document.querySelectorAll('.reveal');
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      targets.forEach(el => el.classList.add('visible'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      /* ----- Scroll reveals ----- */
+      const targets = document.querySelectorAll('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        targets.forEach(el => io.observe(el));
+      }
+
+      /* ----- Count-up stats ----- */
+      const counters = document.querySelectorAll('[data-count]');
+      if (!reduced && 'IntersectionObserver' in window && counters.length) {
+        const easeOut = t => 1 - Math.pow(1 - t, 3);
+        const runCount = el => {
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          const t0 = performance.now();
+          const dur = 1400;
+          const tick = now => {
+            const p = Math.min((now - t0) / dur, 1);
+            el.textContent = Math.round(easeOut(p) * target) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { runCount(entry.target); cio.unobserve(entry.target); }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(el => cio.observe(el));
+      }
+
+      /* ----- Scroll progress + hide-on-scroll nav + hero parallax ----- */
+      const progress = document.querySelector('.scroll-progress');
+      const header = document.querySelector('.site-header');
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      let lastY = window.scrollY, navTicking = false;
+      const onScroll = () => {
+        if (navTicking) return;
+        navTicking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+          if (!reduced) {
+            header.classList.toggle('nav-hidden', y > 400 && y > lastY);
+            parallaxEls.forEach(el => {
+              el.style.transform = 'translateY(' + (y * parseFloat(el.dataset.parallax)) + 'px)';
+            });
           }
+          lastY = y;
+          navTicking = false;
         });
-      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-      targets.forEach(el => io.observe(el));
-    }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (reduced) return; /* everything below is pure decoration */
+
+      /* ----- 3D tilt ----- */
+      if (finePointer) {
+        document.querySelectorAll('[data-tilt]').forEach(el => {
+          const max = parseFloat(el.dataset.tiltMax) || 8;
+          let raf = null;
+          el.addEventListener('mousemove', e => {
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+              const r = el.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width - 0.5;
+              const py = (e.clientY - r.top) / r.height - 0.5;
+              el.style.transform = 'perspective(900px) rotateX(' + (-py * max) + 'deg) rotateY(' + (px * max) + 'deg)';
+              raf = null;
+            });
+          });
+          el.addEventListener('mouseleave', () => {
+            if (raf) { cancelAnimationFrame(raf); raf = null; }
+            el.style.transform = '';
+          });
+        });
+      }
+
+      /* ----- Magnetic buttons ----- */
+      if (finePointer) {
+        document.querySelectorAll('[data-magnetic]').forEach(el => {
+          el.addEventListener('mousemove', e => {
+            const r = el.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            el.style.transform = 'translate(' + (dx * 0.18) + 'px,' + (dy * 0.28) + 'px)';
+          });
+          el.addEventListener('mouseleave', () => {
+            el.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+            el.style.transform = '';
+            setTimeout(() => { el.style.transition = ''; }, 400);
+          });
+        });
+      }
+
+      /* ----- Custom cursor ----- */
+      if (finePointer) {
+        const root = document.documentElement;
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        let mx = -100, my = -100, rx = -100, ry = -100, active = false;
+        const loop = () => {
+          rx += (mx - rx) * 0.16;
+          ry += (my - ry) * 0.16;
+          dot.style.transform = 'translate(' + (mx - 3) + 'px,' + (my - 3) + 'px)';
+          ring.style.transform = 'translate(' + (rx - ring.offsetWidth / 2) + 'px,' + (ry - ring.offsetHeight / 2) + 'px)';
+          requestAnimationFrame(loop);
+        };
+        document.addEventListener('mousemove', e => {
+          mx = e.clientX; my = e.clientY;
+          if (!active) { active = true; root.classList.add('cursor-on'); rx = mx; ry = my; loop(); }
+        });
+        document.addEventListener('mouseleave', () => root.classList.add('cursor-hidden'));
+        document.addEventListener('mouseenter', () => root.classList.remove('cursor-hidden'));
+        document.addEventListener('mouseover', e => {
+          root.classList.toggle('cursor-hover', !!e.target.closest('a, button'));
+          root.classList.toggle('cursor-hidden', !!e.target.closest('input, textarea, select'));
+        });
+      }
+    })();
   </script>
 </body>
 </html>
