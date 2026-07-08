@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Swiss Haute Horlogerie</title>
+  <meta name="description" content="Meridian crafts limited-series mechanical timepieces. Discover the Calibre Collection — hand-finished movements, sapphire crystal, five-year warranty.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Design tokens (UI/UX Pro Max: luxury e-commerce system) ===== */
+    :root {
+      --color-primary: #1C1917;
+      --color-ink-deep: #0C0A09;
+      --color-secondary: #44403C;
+      --color-accent: #A16207;
+      --color-accent-light: #D4A93C;
+      --color-background: #FAFAF9;
+      --color-surface: #FFFFFF;
+      --color-sand: #F5F2EC;
+      --color-border: #D6D3D1;
+      --font-display: 'Cormorant', Georgia, 'Times New Roman', serif;
+      --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --space-1: 8px;  --space-2: 16px; --space-3: 24px;
+      --space-4: 32px; --space-5: 48px; --space-6: 64px; --space-7: 96px;
+      --tracking-wide: 0.14em;
+      --tracking-wider: 0.22em;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-ink-deep);
+      background: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    a, button { cursor: pointer; }
+    ul { list-style: none; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--color-accent-light);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 var(--space-3); }
+
+    .eyebrow {
+      color: var(--color-accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      margin-bottom: var(--space-2);
+    }
+    .on-dark .eyebrow, .eyebrow.on-dark { color: var(--color-accent-light); }
+
+    h1, h2, h3.display { font-family: var(--font-display); font-weight: 500; }
+
+    .hairline {
+      height: 1px; width: 160px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, rgba(161, 98, 7, 0.6), transparent);
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 12px; z-index: 100;
+      background: var(--color-accent); color: #fff;
+      padding: 10px 18px; font-size: 14px; font-weight: 600;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-block;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      padding: 15px 32px; border-radius: 2px; border: none;
+      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-gold {
+      color: #fff;
+      background: linear-gradient(135deg, #B47B12 0%, #A16207 60%, #8A5406 100%);
+    }
+    .btn-gold:hover { box-shadow: 0 12px 28px -8px rgba(161, 98, 7, 0.55); transform: translateY(-1px); }
+    .btn-gold:active { transform: translateY(0) scale(0.98); }
+    .btn-ghost { color: #E7E5E4; border: 1px solid #57534E; background: transparent; }
+    .btn-ghost:hover { color: var(--color-accent-light); border-color: var(--color-accent-light); }
+
+    /* ===== Nav ===== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(12, 10, 9, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      max-width: 1152px; margin: 0 auto; height: 64px; padding: 0 var(--space-3);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 24px; font-weight: 600;
+      letter-spacing: var(--tracking-wider); color: #fff;
+    }
+    .nav-links { display: none; align-items: center; gap: var(--space-5); }
+    .nav-links a {
+      display: inline-block; padding: 8px 0;
+      color: #D6D3D1; font-size: 13px; font-weight: 500;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--color-accent-light); }
+    .nav .btn { padding: 11px 20px; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--color-ink-deep); color: #fff;
+    }
+    .hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-glow-1 {
+      top: -160px; right: -160px; width: 560px; height: 560px; opacity: 0.25;
+      background: radial-gradient(circle, rgba(212, 169, 60, 0.5) 0%, transparent 65%);
+    }
+    .hero-glow-2 {
+      bottom: -224px; left: -128px; width: 480px; height: 480px; opacity: 0.15;
+      background: radial-gradient(circle, rgba(212, 169, 60, 0.4) 0%, transparent 65%);
+    }
+    .hero-grid {
+      position: relative;
+      display: grid; gap: var(--space-6); align-items: center;
+      padding: 144px 0 var(--space-7);
+    }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1fr; padding-top: 176px; } }
+    .hero h1 { font-size: clamp(44px, 7vw, 72px); line-height: 1.05; margin-bottom: var(--space-3); }
+    .hero h1 em { color: var(--color-accent-light); }
+    .hero-copy { color: #D6D3D1; font-size: 18px; max-width: 26em; margin-bottom: var(--space-5); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .hero-stats {
+      display: flex; gap: var(--space-5); flex-wrap: wrap;
+      margin-top: var(--space-6); padding-top: var(--space-4);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-stats dt {
+      color: #A8A29E; font-size: 12px; letter-spacing: var(--tracking-wide);
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .hero-stats dd { font-family: var(--font-display); font-size: 24px; }
+    .hero-visual { display: flex; justify-content: center; }
+    .glass-ring {
+      padding: clamp(40px, 5vw, 56px); border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-watch { width: clamp(240px, 30vw, 320px); height: auto; }
+
+    /* ===== Press bar ===== */
+    .press {
+      background: var(--color-primary); color: #A8A29E;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .press-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      column-gap: var(--space-5); row-gap: var(--space-1);
+      padding: var(--space-3) 0;
+      font-size: 12px; font-weight: 500; letter-spacing: var(--tracking-wider); text-transform: uppercase;
+    }
+    .press-name {
+      font-family: var(--font-display); font-style: italic; font-size: 17px;
+      letter-spacing: 0; text-transform: none; color: #D6D3D1;
+    }
+
+    /* ===== Sections ===== */
+    .section { padding: var(--space-7) 0; }
+    .section-head { text-align: center; margin-bottom: var(--space-6); }
+    .section-head h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: var(--space-2); }
+
+    /* ===== Collection cards ===== */
+    .card-grid { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+    @media (min-width: 640px)  { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
+    .watch-card {
+      display: flex; flex-direction: column;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: 2px;
+      padding: var(--space-4) var(--space-3);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+    }
+    .watch-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(28, 25, 23, 0.25); }
+    .watch-card:hover .watch-svg { transform: scale(1.04) rotate(-2deg); }
+    .watch-figure { display: flex; justify-content: center; padding: var(--space-3) 0 var(--space-4); }
+    .watch-svg { width: 144px; height: 144px; transition: transform 0.4s var(--ease-out); }
+    .watch-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    .watch-card p { color: var(--color-secondary); font-size: 14px; margin-bottom: var(--space-2); }
+    .card-foot {
+      margin-top: auto; padding-top: var(--space-2);
+      border-top: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .price { font-family: var(--font-display); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .link-view {
+      background: none; border: none; padding: 10px 0;
+      color: var(--color-accent); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .link-view:hover { color: var(--color-ink-deep); }
+
+    /* ===== Craft ===== */
+    .craft { background: var(--color-sand); }
+    .craft-grid { display: grid; gap: var(--space-6); align-items: center; }
+    @media (min-width: 900px) { .craft-grid { grid-template-columns: 1fr 1fr; } }
+    .craft h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.15; margin-bottom: var(--space-3); }
+    .craft-intro { color: var(--color-secondary); max-width: 28em; margin-bottom: var(--space-4); }
+    .craft-list li { display: flex; gap: var(--space-2); align-items: flex-start; }
+    .craft-list li + li { margin-top: var(--space-3); }
+    .craft-list svg { width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; color: var(--color-accent); }
+    .craft-list h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .craft-list p { color: var(--color-secondary); font-size: 14px; }
+    .movement-panel {
+      background: var(--color-ink-deep); border-radius: 2px;
+      padding: clamp(40px, 6vw, 56px); display: flex; justify-content: center;
+    }
+    .movement-panel svg { width: 100%; max-width: 384px; }
+
+    /* ===== Heritage ===== */
+    .heritage { background: var(--color-ink-deep); color: #fff; text-align: center; }
+    .heritage-inner { max-width: 768px; margin: 0 auto; }
+    .quote-mark { width: 32px; height: 32px; margin: 0 auto var(--space-4); color: var(--color-accent-light); }
+    blockquote {
+      font-family: var(--font-display); font-style: italic;
+      font-size: clamp(28px, 4vw, 38px); line-height: 1.3; font-weight: 500;
+      margin-bottom: var(--space-4);
+    }
+    cite { font-style: normal; }
+    .cite-name {
+      display: block; color: var(--color-accent-light);
+      font-size: 14px; font-weight: 600; letter-spacing: var(--tracking-wider); text-transform: uppercase;
+    }
+    .cite-role { display: block; color: #A8A29E; font-size: 14px; margin-top: 4px; }
+    .heritage .hairline { margin-top: var(--space-6); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
+    .stat-row p:first-child { font-family: var(--font-display); font-size: 40px; color: var(--color-accent-light); font-variant-numeric: tabular-nums; }
+    .stat-row p:last-child { color: #A8A29E; font-size: 12px; letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-top: 4px; }
+
+    /* ===== Newsletter ===== */
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-inner h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: var(--space-2); }
+    .newsletter-inner > p { color: var(--color-secondary); margin-bottom: var(--space-5); }
+    .signup { display: flex; flex-direction: column; gap: 12px; max-width: 448px; margin: 0 auto; }
+    @media (min-width: 640px) { .signup { flex-direction: row; align-items: flex-start; } }
+    .field { flex: 1; text-align: left; }
+    .field input {
+      width: 100%; height: 52px; padding: 0 20px;
+      font-family: var(--font-body); font-size: 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: 2px;
+      transition: border-color 0.2s ease;
+    }
+    .field input::placeholder { color: #A8A29E; }
+    .field input:focus { border-color: var(--color-accent); }
+    .field small { display: block; color: var(--color-secondary); font-size: 12px; margin-top: 8px; }
+    .signup .btn { height: 52px; padding-top: 0; padding-bottom: 0; line-height: 52px; flex-shrink: 0; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ===== Footer ===== */
+    .site-footer { background: var(--color-ink-deep); color: #A8A29E; }
+    .footer-grid { display: grid; gap: var(--space-5); padding: var(--space-6) 0; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-brand p { font-size: 14px; max-width: 20em; }
+    .footer-brand .brand { display: inline-block; margin-bottom: var(--space-2); }
+    .footer-grid h3 {
+      color: #fff; font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-wider); text-transform: uppercase;
+      margin-bottom: var(--space-2);
+    }
+    .footer-grid nav li + li { margin-top: 10px; }
+    .footer-grid nav a { display: inline-block; padding: 2px 0; font-size: 14px; transition: color 0.2s ease; }
+    .footer-grid nav a:hover { color: var(--color-accent-light); }
+    .footer-legal { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .footer-legal .container {
+      display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: space-between;
+      padding-top: var(--space-3); padding-bottom: var(--space-3); font-size: 12px;
+    }
+    @media (min-width: 640px) { .footer-legal .container { flex-direction: row; } }
+    .footer-legal .cities { letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+
+    /* ===== Motion ===== */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes slow-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .sweep-second { transform-origin: 100px 100px; animation: slow-sweep 60s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .watch-card, .watch-svg, .btn { transition: none; }
+      .sweep-second { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ===== NAV ===== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a href="#" class="brand">MERIDIAN</a>
+      <ul class="nav-links">
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#craft">Craftsmanship</a></li>
+        <li><a href="#heritage">Heritage</a></li>
+      </ul>
+      <a href="#collection" class="btn btn-gold">Shop Now</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow on-dark">Est. 1948 · Geneva</p>
+          <h1>Time, mastered<br><em>by hand.</em></h1>
+          <p class="hero-copy">Each Meridian timepiece is assembled by a single watchmaker over 400 hours — a mechanical heirloom built for the next century.</p>
+          <div class="hero-ctas">
+            <a href="#collection" class="btn btn-gold">Explore the Collection</a>
+            <a href="#craft" class="btn btn-ghost">Our Craft</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Movement</dt><dd>In-house</dd></div>
+            <div><dt>Pieces / year</dt><dd>1,200</dd></div>
+            <div><dt>Warranty</dt><dd>5 years</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glass-ring">
+            <svg class="hero-watch" viewBox="0 0 200 200" role="img" aria-label="Meridian Calibre One watch with black dial and gold indices">
+              <defs>
+                <linearGradient id="caseGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E8C767"/><stop offset="50%" stop-color="#A16207"/><stop offset="100%" stop-color="#7A4B05"/>
+                </linearGradient>
+                <radialGradient id="dialDark" cx="0.35" cy="0.3" r="1">
+                  <stop offset="0%" stop-color="#3B3733"/><stop offset="100%" stop-color="#12100E"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="96" fill="url(#caseGold)"/>
+              <circle cx="100" cy="100" r="88" fill="#0C0A09"/>
+              <circle cx="100" cy="100" r="84" fill="url(#dialDark)"/>
+              <g stroke="#D4A93C" stroke-width="2">
+                <line x1="100" y1="22" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="178"/>
+                <line x1="22" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="178" y2="100"/>
+              </g>
+              <g stroke="#8C7A4E" stroke-width="1.2">
+                <line x1="139" y1="32.4" x2="133" y2="42.8"/><line x1="167.6" y1="61" x2="157.2" y2="67"/>
+                <line x1="167.6" y1="139" x2="157.2" y2="133"/><line x1="139" y1="167.6" x2="133" y2="157.2"/>
+                <line x1="61" y1="167.6" x2="67" y2="157.2"/><line x1="32.4" y1="139" x2="42.8" y2="133"/>
+                <line x1="32.4" y1="61" x2="42.8" y2="67"/><line x1="61" y1="32.4" x2="67" y2="42.8"/>
+              </g>
+              <text x="100" y="64" text-anchor="middle" fill="#D4A93C" font-family="Georgia, serif" font-size="11" letter-spacing="3">MERIDIAN</text>
+              <text x="100" y="146" text-anchor="middle" fill="#8C7A4E" font-family="Georgia, serif" font-size="7" letter-spacing="2">AUTOMATIC</text>
+              <line x1="100" y1="100" x2="70" y2="76" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="126" y2="140" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
+              <line class="sweep-second" x1="100" y1="112" x2="100" y2="38" stroke="#D4A93C" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="4" fill="#D4A93C"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRESS BAR ===== -->
+    <section class="press" aria-label="Press mentions">
+      <div class="container press-row">
+        <span>Featured in</span>
+        <span class="press-name">Hodinkee</span>
+        <span class="press-name">Revolution</span>
+        <span class="press-name">Monochrome</span>
+        <span class="press-name">GQ Watches</span>
+      </div>
+    </section>
+
+    <!-- ===== COLLECTION ===== -->
+    <section id="collection" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The Calibre Collection</p>
+          <h2>Four expressions of precision</h2>
+          <div class="hairline" style="margin-top: 20px;"></div>
+        </div>
+
+        <div class="card-grid">
+          <article class="watch-card reveal">
+            <div class="watch-figure">
+              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre One — gold case, black dial">
+                <circle cx="100" cy="100" r="92" fill="url(#caseGold)"/>
+                <circle cx="100" cy="100" r="82" fill="#12100E"/>
+                <g stroke="#D4A93C" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
+                <line x1="100" y1="100" x2="74" y2="80" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="122" y2="134" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="3.5" fill="#D4A93C"/>
+              </svg>
+            </div>
+            <h3>Calibre One</h3>
+            <p>18k gold case, onyx dial. The original 1948 silhouette, re-engineered.</p>
+            <div class="card-foot">
+              <span class="price">$18,400</span>
+              <button type="button" class="link-view" aria-label="View Calibre One details">View →</button>
+            </div>
+          </article>
+
+          <article class="watch-card reveal" style="transition-delay: 60ms;">
+            <div class="watch-figure">
+              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Azur — steel case, deep blue dial">
+                <defs>
+                  <linearGradient id="caseSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E7E5E4"/><stop offset="50%" stop-color="#A8A29E"/><stop offset="100%" stop-color="#57534E"/></linearGradient>
+                  <radialGradient id="dialBlue" cx="0.35" cy="0.3" r="1"><stop offset="0%" stop-color="#1E3A5F"/><stop offset="100%" stop-color="#0B1526"/></radialGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="url(#caseSteel)"/>
+                <circle cx="100" cy="100" r="82" fill="url(#dialBlue)"/>
+                <g stroke="#E7E5E4" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
+                <line x1="100" y1="100" x2="80" y2="72" stroke="#F5F5F4" stroke-width="4" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="130" y2="118" stroke="#F5F5F4" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="3.5" fill="#E7E5E4"/>
+              </svg>
+            </div>
+            <h3>Calibre Azur</h3>
+            <p>Brushed steel, fumé blue dial. 120m water resistance, sapphire crystal.</p>
+            <div class="card-foot">
+              <span class="price">$9,850</span>
+              <button type="button" class="link-view" aria-label="View Calibre Azur details">View →</button>
+            </div>
+          </article>
+
+          <article class="watch-card reveal" style="transition-delay: 120ms;">
+            <div class="watch-figure">
+              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Blanc — steel case, porcelain white dial">
+                <circle cx="100" cy="100" r="92" fill="url(#caseSteel)"/>
+                <circle cx="100" cy="100" r="82" fill="#FAF7F0"/>
+                <g stroke="#44403C" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
+                <line x1="100" y1="100" x2="72" y2="88" stroke="#1C1917" stroke-width="4" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="112" y2="62" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="3.5" fill="#A16207"/>
+              </svg>
+            </div>
+            <h3>Calibre Blanc</h3>
+            <p>Grand feu enamel dial fired at 800°C. Quietly perfect dress watch.</p>
+            <div class="card-foot">
+              <span class="price">$12,200</span>
+              <button type="button" class="link-view" aria-label="View Calibre Blanc details">View →</button>
+            </div>
+          </article>
+
+          <article class="watch-card reveal" style="transition-delay: 180ms;">
+            <div class="watch-figure">
+              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Verde — rose gold case, forest green dial">
+                <defs>
+                  <linearGradient id="caseRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F0C9A8"/><stop offset="50%" stop-color="#B76E4E"/><stop offset="100%" stop-color="#8A4A32"/></linearGradient>
+                  <radialGradient id="dialGreen" cx="0.35" cy="0.3" r="1"><stop offset="0%" stop-color="#2D4A3A"/><stop offset="100%" stop-color="#101F17"/></radialGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="url(#caseRose)"/>
+                <circle cx="100" cy="100" r="82" fill="url(#dialGreen)"/>
+                <g stroke="#F0C9A8" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
+                <line x1="100" y1="100" x2="118" y2="74" stroke="#F5E9DC" stroke-width="4" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="68" y2="112" stroke="#F5E9DC" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="3.5" fill="#F0C9A8"/>
+              </svg>
+            </div>
+            <h3>Calibre Verde</h3>
+            <p>Rose gold on forest green. Limited to 200 numbered pieces.</p>
+            <div class="card-foot">
+              <span class="price">$21,700</span>
+              <button type="button" class="link-view" aria-label="View Calibre Verde details">View →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CRAFTSMANSHIP ===== -->
+    <section id="craft" class="section craft">
+      <div class="container craft-grid">
+        <div class="reveal">
+          <p class="eyebrow">Craftsmanship</p>
+          <h2>400 hours.<br>One watchmaker.<br><em>Zero shortcuts.</em></h2>
+          <p class="craft-intro">From the first mainspring coil to the final chamfered bridge, every Meridian movement passes through a single pair of hands. We believe accountability is the soul of accuracy.</p>
+          <ul class="craft-list">
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+              <div><h3>COSC-certified chronometry</h3><p>Every movement regulated to −2/+4 seconds per day across six positions.</p></div>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+              <div><h3>Hand-finished to the micron</h3><p>Côtes de Genève, anglage, and black-polished screws — visible through sapphire.</p></div>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div><h3>Five-year international warranty</h3><p>Serviced by the same atelier that built it, for life.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="reveal" style="transition-delay: 100ms;">
+          <figure class="movement-panel">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Exploded view of a mechanical watch movement with gears and balance wheel">
+              <defs>
+                <linearGradient id="gearGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D4A93C"/><stop offset="100%" stop-color="#8A5406"/></linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="90" fill="none" stroke="#44403C" stroke-width="1" stroke-dasharray="3 5"/>
+              <g fill="url(#gearGold)">
+                <circle cx="78" cy="88" r="30" opacity="0.9"/>
+                <g stroke="url(#gearGold)" stroke-width="8">
+                  <line x1="78" y1="52" x2="78" y2="124"/><line x1="42" y1="88" x2="114" y2="88"/>
+                  <line x1="53" y1="63" x2="103" y2="113"/><line x1="103" y1="63" x2="53" y2="113"/>
+                </g>
+              </g>
+              <circle cx="78" cy="88" r="20" fill="#0C0A09"/>
+              <circle cx="78" cy="88" r="6" fill="url(#gearGold)"/>
+              <g fill="none" stroke="#A8A29E" stroke-width="2">
+                <circle cx="134" cy="70" r="18"/><circle cx="134" cy="70" r="10"/>
+                <line x1="134" y1="52" x2="134" y2="88"/><line x1="116" y1="70" x2="152" y2="70"/>
+              </g>
+              <circle cx="128" cy="132" r="24" fill="none" stroke="#D4A93C" stroke-width="2.5"/>
+              <circle cx="128" cy="132" r="17" fill="none" stroke="#D4A93C" stroke-width="1" opacity="0.6"/>
+              <path d="M111 132 Q 128 118 145 132" fill="none" stroke="#D4A93C" stroke-width="1.5"/>
+              <circle cx="128" cy="132" r="4" fill="#D4A93C"/>
+              <g stroke="#57534E" stroke-width="1.5"><line x1="60" y1="150" x2="96" y2="150"/><line x1="60" y1="150" x2="60" y2="142"/><line x1="96" y1="150" x2="96" y2="142"/></g>
+            </svg>
+            <figcaption class="sr-only">Calibre M-01 movement architecture</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HERITAGE ===== -->
+    <section id="heritage" class="section heritage">
+      <div class="container heritage-inner reveal">
+        <svg class="quote-mark" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 8C7 8 5 10 5 12.5S7 17 9.5 17c.4 0 .8-.05 1.17-.15C10.1 18.3 9 19.3 7.5 19.8l.6 1.7C11.2 20.4 13 17.7 13 14.5V13c0-2.76-1.57-5-3.5-5zm9 0C16 8 14 10 14 12.5S16 17 18.5 17c.4 0 .8-.05 1.17-.15-.57 1.45-1.67 2.45-3.17 2.95l.6 1.7C20.2 20.4 22 17.7 22 14.5V13c0-2.76-1.57-5-3.5-5z"/></svg>
+        <blockquote>A Meridian is not bought for oneself. It is borrowed from a grandchild not yet born.</blockquote>
+        <cite>
+          <span class="cite-name">Élise Marchand</span>
+          <span class="cite-role">Master Watchmaker, 3rd generation</span>
+        </cite>
+        <div class="hairline"></div>
+        <div class="stat-row">
+          <div><p>77</p><p>Years of craft</p></div>
+          <div><p>14</p><p>Master watchmakers</p></div>
+          <div><p>96%</p><p>Owners keep for life</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section class="section">
+      <div class="container newsletter-inner reveal">
+        <p class="eyebrow">Private Salon</p>
+        <h2>Be first to the next release</h2>
+        <p>Limited series sell out within hours. Join the register for early access, atelier visits, and allocation priority.</p>
+        <form class="signup" novalidate>
+          <div class="field">
+            <label for="email" class="sr-only">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" aria-describedby="email-help">
+            <small id="email-help">One email per release. No marketing noise.</small>
+          </div>
+          <button type="submit" class="btn btn-gold">Join</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand">MERIDIAN</span>
+        <p>Haute horlogerie from Geneva since 1948. Twelve hundred watches a year — never one more.</p>
+      </div>
+      <nav aria-label="Footer — Maison">
+        <h3>Maison</h3>
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#craft">Craftsmanship</a></li>
+          <li><a href="#heritage">Heritage</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer — Service">
+        <h3>Service</h3>
+        <ul>
+          <li><a href="#">Book an atelier visit</a></li>
+          <li><a href="#">Servicing &amp; warranty</a></li>
+          <li><a href="#">Authenticity register</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <div class="container">
+        <p>© 2026 Meridian Horlogerie SA. Demo site generated with UI/UX Pro Max.</p>
+        <p class="cities">Geneva · London · Tokyo</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('.reveal');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('visible'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      targets.forEach(el => io.observe(el));
+    }
+  </script>
+</body>
+</html>
