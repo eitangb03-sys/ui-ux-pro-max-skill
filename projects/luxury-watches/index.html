@@ -10,17 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
   <style>
-    /* ===== Design tokens (UI/UX Pro Max: luxury e-commerce system) ===== */
+    /* ===== Design tokens — La Poedgar dark-luxe system ===== */
     :root {
-      --color-primary: #1C1917;
-      --color-ink-deep: #0C0A09;
-      --color-secondary: #44403C;
-      --color-accent: #A16207;
-      --color-accent-light: #D4A93C;
-      --color-background: #FAFAF9;
-      --color-surface: #FFFFFF;
-      --color-sand: #F5F2EC;
-      --color-border: #D6D3D1;
+      --bg: #0A0908;
+      --bg-raise: #0F0D0B;
+      --surface: #16120F;
+      --surface-2: #1C1713;
+      --line: #2A241E;
+      --line-gold: rgba(212, 169, 60, 0.28);
+      --text: #F0EDE8;
+      --text-soft: #BAB3A8;
+      --text-faint: #8C857B;
+      --gold: #D4A93C;
+      --gold-deep: #A16207;
+      --gold-pale: #F0DFAE;
+      --gold-flow: linear-gradient(100deg, #F0DFAE 0%, #D4A93C 25%, #8A5406 50%, #D4A93C 75%, #F0DFAE 100%);
       --font-display: 'Cormorant', Georgia, 'Times New Roman', serif;
       --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
       --space-1: 8px;  --space-2: 16px; --space-3: 24px;
@@ -29,7 +33,7 @@
       --tracking-wider: 0.22em;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-luxe: cubic-bezier(0.65, 0, 0.15, 1);
-      --intro-delay: 2.15s;
+      --intro-delay: 2.05s;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,8 +42,8 @@
       font-family: var(--font-body);
       font-size: 16px;
       line-height: 1.6;
-      color: var(--color-ink-deep);
-      background: var(--color-background);
+      color: var(--text);
+      background: var(--bg);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -49,7 +53,7 @@
     ul { list-style: none; }
 
     a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--color-accent-light);
+      outline: 2px solid var(--gold);
       outline-offset: 3px;
       border-radius: 2px;
     }
@@ -57,20 +61,30 @@
     .container { max-width: 1152px; margin: 0 auto; padding: 0 var(--space-3); }
 
     .eyebrow {
-      color: var(--color-accent);
+      color: var(--gold);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: var(--tracking-wider);
       text-transform: uppercase;
       margin-bottom: var(--space-2);
     }
-    .eyebrow.on-dark { color: var(--color-accent-light); }
 
     h1, h2 { font-family: var(--font-display); font-weight: 500; }
 
+    .gold-text {
+      background: var(--gold-flow);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: gold-flow 7s linear infinite;
+    }
+    @keyframes gold-flow { to { background-position: -220% 0; } }
+
     .hairline {
       height: 1px; width: 160px; margin: 0 auto;
-      background: linear-gradient(90deg, transparent, rgba(161, 98, 7, 0.6), transparent);
+      background: linear-gradient(90deg, transparent, var(--line-gold), transparent);
       transform: scaleX(0);
       transition: transform 1s var(--ease-luxe) 0.3s;
     }
@@ -78,7 +92,7 @@
 
     .skip-link {
       position: absolute; left: -9999px; top: 12px; z-index: 300;
-      background: var(--color-accent); color: #fff;
+      background: var(--gold-deep); color: #fff;
       padding: 10px 18px; font-size: 14px; font-weight: 600;
     }
     .skip-link:focus { left: 12px; }
@@ -96,7 +110,7 @@
       pointer-events: none; border-radius: 50%;
       opacity: 0; transform: translate(-100px, -100px);
     }
-    .cursor-dot { width: 6px; height: 6px; background: var(--color-accent-light); }
+    .cursor-dot { width: 6px; height: 6px; background: var(--gold); }
     .cursor-ring {
       width: 38px; height: 38px;
       border: 1px solid rgba(212, 169, 60, 0.75);
@@ -106,7 +120,7 @@
     html.cursor-on.cursor-hover .cursor-ring {
       width: 58px; height: 58px;
       background: rgba(212, 169, 60, 0.12);
-      border-color: var(--color-accent-light);
+      border-color: var(--gold);
     }
     html.cursor-on.cursor-hidden .cursor-dot, html.cursor-on.cursor-hidden .cursor-ring { opacity: 0; }
     @media (pointer: fine) {
@@ -117,40 +131,44 @@
     /* ===== Preloader ===== */
     .loader {
       position: fixed; inset: 0; z-index: 200;
-      background: var(--color-ink-deep);
+      background: var(--bg);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: var(--space-3);
-      animation: loader-exit 0.8s var(--ease-luxe) 1.9s forwards;
+      animation: loader-exit 0.8s var(--ease-luxe) 1.85s forwards;
     }
     @keyframes loader-exit { to { transform: translateY(-101%); visibility: hidden; } }
     .loader-brand { display: flex; overflow: hidden; }
     .loader-brand span {
       font-family: var(--font-display);
-      font-size: clamp(30px, 5vw, 48px); font-weight: 600;
-      letter-spacing: var(--tracking-wider); color: #fff;
+      font-size: clamp(40px, 8vw, 90px); font-weight: 600;
+      letter-spacing: 0.14em;
+      background: var(--gold-flow);
+      background-size: 220% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
       transform: translateY(130%);
-      animation: letter-in 0.65s var(--ease-out) forwards;
+      animation: letter-in 0.65s var(--ease-out) forwards, gold-flow 5s linear infinite;
     }
-    .loader-brand span:nth-child(1)  { animation-delay: 0.10s; }
-    .loader-brand span:nth-child(2)  { animation-delay: 0.16s; }
-    .loader-brand span:nth-child(3)  { animation-delay: 0.22s; }
-    .loader-brand span:nth-child(4)  { animation-delay: 0.28s; }
-    .loader-brand span:nth-child(5)  { animation-delay: 0.34s; }
-    .loader-brand span:nth-child(6)  { animation-delay: 0.40s; }
-    .loader-brand span:nth-child(7)  { animation-delay: 0.46s; }
-    .loader-brand span:nth-child(8)  { animation-delay: 0.52s; }
-    .loader-brand span:nth-child(9)  { animation-delay: 0.58s; }
-    .loader-brand span:nth-child(10) { animation-delay: 0.64s; }
+    .loader-brand span:nth-child(1)  { animation-delay: 0.08s, 0s; }
+    .loader-brand span:nth-child(2)  { animation-delay: 0.14s, 0s; }
+    .loader-brand span:nth-child(3)  { animation-delay: 0.20s, 0s; }
+    .loader-brand span:nth-child(4)  { animation-delay: 0.26s, 0s; }
+    .loader-brand span:nth-child(5)  { animation-delay: 0.32s, 0s; }
+    .loader-brand span:nth-child(6)  { animation-delay: 0.38s, 0s; }
+    .loader-brand span:nth-child(7)  { animation-delay: 0.44s, 0s; }
+    .loader-brand span:nth-child(8)  { animation-delay: 0.50s, 0s; }
+    .loader-brand span:nth-child(9)  { animation-delay: 0.56s, 0s; }
+    .loader-brand span:nth-child(10) { animation-delay: 0.62s, 0s; }
     @keyframes letter-in { to { transform: translateY(0); } }
     .loader-line {
       height: 1px; width: 0;
-      background: linear-gradient(90deg, transparent, var(--color-accent-light), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
       animation: line-grow 0.7s var(--ease-luxe) 1.0s forwards;
     }
-    @keyframes line-grow { to { width: 200px; } }
+    @keyframes line-grow { to { width: 240px; } }
     .loader-sub {
-      color: #A8A29E; font-size: 11px; letter-spacing: var(--tracking-wider); text-transform: uppercase;
-      opacity: 0; animation: fade-in 0.6s ease 1.25s forwards;
+      color: var(--text-faint); font-size: 11px; letter-spacing: var(--tracking-wider); text-transform: uppercase;
+      opacity: 0; animation: fade-in 0.6s ease 1.2s forwards;
     }
     @keyframes fade-in { to { opacity: 1; } }
 
@@ -164,53 +182,53 @@
       will-change: transform;
     }
     .btn-gold {
-      color: #fff;
-      background: linear-gradient(135deg, #B47B12 0%, #A16207 60%, #8A5406 100%);
+      color: #0A0908;
+      background: linear-gradient(135deg, #F0DFAE 0%, #D4A93C 45%, #A16207 100%);
     }
     .btn-gold::after {
       content: ''; position: absolute; top: 0; bottom: 0; left: -80%; width: 50%;
-      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.5), transparent);
       transform: skewX(-20deg);
       transition: left 0.6s var(--ease-luxe);
     }
     .btn-gold:hover::after { left: 130%; }
-    .btn-gold:hover { box-shadow: 0 14px 32px -8px rgba(161, 98, 7, 0.6); }
+    .btn-gold:hover { box-shadow: 0 14px 36px -8px rgba(212, 169, 60, 0.5); }
     .btn-gold:active { transform: scale(0.97); }
-    .btn-ghost { color: #E7E5E4; border: 1px solid #57534E; background: transparent; }
-    .btn-ghost:hover { color: var(--color-accent-light); border-color: var(--color-accent-light); }
+    .btn-ghost { color: var(--text-soft); border: 1px solid #4A423A; background: transparent; }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
 
     /* ===== Nav ===== */
     .site-header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(12, 10, 9, 0.78);
+      background: rgba(10, 9, 8, 0.72);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(212, 169, 60, 0.12);
       transition: transform 0.45s var(--ease-luxe);
     }
     .site-header.nav-hidden { transform: translateY(-100%); }
     .nav {
-      max-width: 1152px; margin: 0 auto; height: 64px; padding: 0 var(--space-3);
+      max-width: 1152px; margin: 0 auto; height: 68px; padding: 0 var(--space-3);
       display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
     }
     .brand {
-      font-family: var(--font-display); font-size: 22px; font-weight: 600;
-      letter-spacing: var(--tracking-wider); color: #fff; white-space: nowrap;
+      font-family: var(--font-display); font-size: 26px; font-weight: 600;
+      letter-spacing: var(--tracking-wider); white-space: nowrap;
     }
     .nav-links { display: none; align-items: center; gap: var(--space-5); }
     .nav-links a {
       position: relative; display: inline-block; padding: 8px 0;
-      color: #D6D3D1; font-size: 13px; font-weight: 500;
+      color: var(--text-soft); font-size: 13px; font-weight: 500;
       letter-spacing: var(--tracking-wide); text-transform: uppercase;
       transition: color 0.2s ease;
     }
     .nav-links a::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
-      background: var(--color-accent-light);
+      background: var(--gold);
       transform: scaleX(0); transform-origin: right;
       transition: transform 0.35s var(--ease-luxe);
     }
-    .nav-links a:hover { color: var(--color-accent-light); }
+    .nav-links a:hover { color: var(--gold); }
     .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
     .nav .btn { padding: 11px 20px; }
     @media (min-width: 768px) { .nav-links { display: flex; } }
@@ -218,83 +236,129 @@
     /* ===== Hero ===== */
     .hero {
       position: relative; overflow: hidden;
-      background: var(--color-ink-deep); color: #fff;
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(212, 169, 60, 0.10), transparent 60%),
+                  radial-gradient(900px 500px at 10% 110%, rgba(212, 169, 60, 0.06), transparent 60%),
+                  var(--bg);
     }
     .hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
     .hero-glow-1 {
-      top: -160px; right: -160px; width: 560px; height: 560px; opacity: 0.25;
-      background: radial-gradient(circle, rgba(212, 169, 60, 0.5) 0%, transparent 65%);
+      top: -160px; right: -160px; width: 560px; height: 560px; opacity: 0.3;
+      background: radial-gradient(circle, rgba(212, 169, 60, 0.45) 0%, transparent 65%);
     }
     .hero-glow-2 {
-      bottom: -224px; left: -128px; width: 480px; height: 480px; opacity: 0.15;
+      bottom: -224px; left: -128px; width: 480px; height: 480px; opacity: 0.18;
       background: radial-gradient(circle, rgba(212, 169, 60, 0.4) 0%, transparent 65%);
     }
-    .hero-grid {
-      position: relative;
-      display: grid; gap: var(--space-6); align-items: center;
-      padding: 144px 0 var(--space-7);
+    .hero-inner { position: relative; padding: 150px 0 var(--space-7); }
+    @media (min-width: 900px) { .hero-inner { padding-top: 170px; } }
+
+    .mega-wrap { overflow: hidden; margin-bottom: var(--space-2); }
+    .mega {
+      font-size: clamp(36px, 11vw, 148px);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-align: center;
+      font-weight: 600;
     }
-    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1fr; padding-top: 176px; } }
-    .hero h1 { font-size: clamp(44px, 7vw, 72px); line-height: 1.05; margin-bottom: var(--space-3); }
-    .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-    .hero h1 .w { display: inline-block; }
-    .hero h1 em { color: var(--color-accent-light); }
-    .hero-copy { color: #D6D3D1; font-size: 18px; max-width: 26em; margin-bottom: var(--space-5); }
+    .mega .ml {
+      display: inline-block;
+      background: var(--gold-flow);
+      background-size: 220% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    html.js .mega .ml {
+      transform: translateY(120%) rotate(6deg);
+      animation: mega-in 0.9s var(--ease-luxe) forwards, gold-flow 8s linear infinite;
+    }
+    @keyframes mega-in { to { transform: translateY(0) rotate(0deg); } }
+    .hero-tagline {
+      font-family: var(--font-display); font-style: italic;
+      font-size: clamp(22px, 3vw, 32px); color: var(--text-soft);
+      text-align: center; margin-bottom: var(--space-6);
+    }
+    .hero-tagline em { font-style: italic; color: var(--gold); }
+
+    .hero-grid { display: grid; gap: var(--space-6); align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
+    .hero-copy { color: var(--text-soft); font-size: 18px; max-width: 26em; margin-bottom: var(--space-5); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .hero-stats {
       display: flex; gap: var(--space-5); flex-wrap: wrap;
       margin-top: var(--space-6); padding-top: var(--space-4);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(212, 169, 60, 0.15);
     }
     .hero-stats dt {
-      color: #A8A29E; font-size: 12px; letter-spacing: var(--tracking-wide);
+      color: var(--text-faint); font-size: 12px; letter-spacing: var(--tracking-wide);
       text-transform: uppercase; margin-bottom: 4px;
     }
     .hero-stats dd { font-family: var(--font-display); font-size: 24px; }
     .hero-visual { display: flex; justify-content: center; perspective: 900px; }
+    .watch-stage { position: relative; }
+    .orbit {
+      position: absolute; inset: -22px; border-radius: 50%;
+      border: 1px dashed rgba(212, 169, 60, 0.3);
+      animation: orbit-spin 48s linear infinite;
+    }
+    .orbit::before {
+      content: ''; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 10px 2px rgba(212, 169, 60, 0.6);
+    }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
     .glass-ring {
+      position: relative;
       padding: clamp(40px, 5vw, 56px); border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(212, 169, 60, 0.05);
+      border: 1px solid rgba(212, 169, 60, 0.2);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 80px -20px rgba(212, 169, 60, 0.35), inset 0 0 60px -30px rgba(212, 169, 60, 0.3);
       will-change: transform;
     }
-    .hero-watch { width: clamp(240px, 30vw, 320px); height: auto; animation: watch-float 7s ease-in-out 3.2s infinite; }
+    .hero-watch { width: clamp(240px, 30vw, 330px); height: auto; animation: watch-float 7s ease-in-out 3.2s infinite; }
     @keyframes watch-float {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-12px); }
     }
 
-    /* Hero intro choreography (plays once the loader curtain lifts) */
-    html.js .hero .eyebrow,
+    /* Watch hands — drawn at 12 o'clock, rotated from the dial center */
+    .hand { transform-box: view-box; transform-origin: 50% 50%; }
+    .hero-watch .hand-hour, .hero-watch .hand-min { transition: transform 0.8s var(--ease-luxe); }
+
+    /* Hero intro choreography */
+    html.js .hero .eyebrow, html.js .hero-tagline,
     html.js .hero-copy, html.js .hero-ctas, html.js .hero-stats {
       opacity: 0; animation: rise-in 0.8s var(--ease-out) forwards;
     }
-    html.js .hero .eyebrow  { animation-delay: var(--intro-delay); }
-    html.js .hero-copy      { animation-delay: calc(var(--intro-delay) + 0.45s); }
-    html.js .hero-ctas      { animation-delay: calc(var(--intro-delay) + 0.60s); }
-    html.js .hero-stats     { animation-delay: calc(var(--intro-delay) + 0.75s); }
-    html.js .hero h1 .w {
-      transform: translateY(115%);
-      animation: word-in 0.85s var(--ease-luxe) forwards;
-    }
-    html.js .hero h1 .w:nth-of-type(1) { animation-delay: calc(var(--intro-delay) + 0.05s); }
-    html.js .hero h1 .w:nth-of-type(2) { animation-delay: calc(var(--intro-delay) + 0.15s); }
-    html.js .hero h1 .line:nth-child(2) .w:nth-of-type(1) { animation-delay: calc(var(--intro-delay) + 0.25s); }
-    html.js .hero h1 .line:nth-child(2) .w:nth-of-type(2) { animation-delay: calc(var(--intro-delay) + 0.35s); }
+    html.js .hero .eyebrow   { animation-delay: var(--intro-delay); }
+    html.js .mega .ml:nth-child(1)  { animation-delay: calc(var(--intro-delay) + 0.00s), 0s; }
+    html.js .mega .ml:nth-child(2)  { animation-delay: calc(var(--intro-delay) + 0.05s), 0s; }
+    html.js .mega .ml:nth-child(3)  { animation-delay: calc(var(--intro-delay) + 0.10s), 0s; }
+    html.js .mega .ml:nth-child(4)  { animation-delay: calc(var(--intro-delay) + 0.15s), 0s; }
+    html.js .mega .ml:nth-child(5)  { animation-delay: calc(var(--intro-delay) + 0.20s), 0s; }
+    html.js .mega .ml:nth-child(6)  { animation-delay: calc(var(--intro-delay) + 0.25s), 0s; }
+    html.js .mega .ml:nth-child(7)  { animation-delay: calc(var(--intro-delay) + 0.30s), 0s; }
+    html.js .mega .ml:nth-child(8)  { animation-delay: calc(var(--intro-delay) + 0.35s), 0s; }
+    html.js .mega .ml:nth-child(9)  { animation-delay: calc(var(--intro-delay) + 0.40s), 0s; }
+    html.js .mega .ml:nth-child(10) { animation-delay: calc(var(--intro-delay) + 0.45s), 0s; }
+    html.js .hero-tagline    { animation-delay: calc(var(--intro-delay) + 0.55s); }
+    html.js .hero-copy       { animation-delay: calc(var(--intro-delay) + 0.70s); }
+    html.js .hero-ctas       { animation-delay: calc(var(--intro-delay) + 0.85s); }
+    html.js .hero-stats      { animation-delay: calc(var(--intro-delay) + 1.00s); }
     html.js .hero-visual {
       opacity: 0; animation: watch-in 1.1s var(--ease-luxe) forwards;
-      animation-delay: calc(var(--intro-delay) + 0.25s);
+      animation-delay: calc(var(--intro-delay) + 0.55s);
     }
     @keyframes rise-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes word-in { to { transform: translateY(0); } }
     @keyframes watch-in { from { opacity: 0; transform: scale(0.9) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
     /* ===== Press marquee ===== */
     .press {
-      background: var(--color-primary); color: #A8A29E;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--bg-raise); color: var(--text-faint);
+      border-top: 1px solid rgba(212, 169, 60, 0.1);
+      border-bottom: 1px solid rgba(212, 169, 60, 0.1);
       overflow: hidden;
     }
     .marquee { padding: var(--space-3) 0; }
@@ -309,8 +373,8 @@
       padding-right: var(--space-6); flex-shrink: 0;
     }
     .press-label { font-size: 12px; font-weight: 500; letter-spacing: var(--tracking-wider); text-transform: uppercase; }
-    .press-name { font-family: var(--font-display); font-style: italic; font-size: 17px; color: #D6D3D1; white-space: nowrap; }
-    .press-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
+    .press-name { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--text-soft); white-space: nowrap; }
+    .press-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-deep); flex-shrink: 0; }
 
     /* ===== Sections ===== */
     .section { padding: var(--space-7) 0; }
@@ -323,60 +387,176 @@
     @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
     .watch-card {
       display: flex; flex-direction: column;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border); border-radius: 2px;
+      background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 70%);
+      border: 1px solid var(--line); border-radius: 2px;
       padding: var(--space-4) var(--space-3);
       transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.5s var(--ease-out);
       transform-style: preserve-3d;
       will-change: transform;
     }
     .watch-card:hover {
-      box-shadow: 0 30px 60px -18px rgba(28, 25, 23, 0.3), 0 0 0 1px rgba(161, 98, 7, 0.25);
-      border-color: rgba(161, 98, 7, 0.4);
+      box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(212, 169, 60, 0.25);
+      border-color: var(--line-gold);
     }
-    .watch-card:hover .watch-svg { transform: translateZ(36px) scale(1.06) rotate(-3deg); }
-    .watch-figure { display: flex; justify-content: center; padding: var(--space-3) 0 var(--space-4); }
-    .watch-svg { width: 144px; height: 144px; transition: transform 0.5s var(--ease-out); }
+    .watch-card:hover .watch-svg { transform: translateZ(36px) scale(1.07); }
+    .watch-figure { position: relative; display: flex; justify-content: center; padding: var(--space-3) 0 var(--space-4); }
+    .watch-glow {
+      position: absolute; inset: 0 20%; pointer-events: none;
+      background: radial-gradient(circle, rgba(212, 169, 60, 0.16), transparent 68%);
+      animation: glow-pulse 4.5s ease-in-out infinite;
+    }
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.5; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    .watch-svg { width: 148px; height: 148px; transition: transform 0.5s var(--ease-out); }
+    /* Hands spin one full revolution on card hover — "time travel" */
+    .watch-svg .hand-hour {
+      transform: rotate(var(--hr, 0deg));
+      transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .watch-svg .hand-min {
+      transform: rotate(var(--mn, 0deg));
+      transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .watch-card:hover .hand-hour { transform: rotate(calc(var(--hr, 0deg) + 360deg)); }
+    .watch-card:hover .hand-min  { transform: rotate(calc(var(--mn, 0deg) + 720deg)); }
     .watch-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-bottom: 4px; }
-    .watch-card > p { color: var(--color-secondary); font-size: 14px; margin-bottom: var(--space-2); }
+    .watch-card > p { color: var(--text-soft); font-size: 14px; margin-bottom: var(--space-2); }
     .card-foot {
       margin-top: auto; padding-top: var(--space-2);
-      border-top: 1px solid var(--color-border);
+      border-top: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between;
     }
-    .price { font-family: var(--font-display); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .price { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--gold-pale); font-variant-numeric: tabular-nums; }
     .link-view {
       background: none; border: none; padding: 10px 0;
-      color: var(--color-accent); font-size: 12px; font-weight: 600;
+      color: var(--gold); font-size: 12px; font-weight: 600;
       letter-spacing: var(--tracking-wide); text-transform: uppercase;
       transition: color 0.2s ease, letter-spacing 0.3s var(--ease-out);
     }
-    .link-view:hover { color: var(--color-ink-deep); letter-spacing: 0.24em; }
+    .link-view:hover { color: var(--gold-pale); letter-spacing: 0.24em; }
+
+    /* ===== Catalog ===== */
+    .catalog { background: var(--bg-raise); border-top: 1px solid rgba(212, 169, 60, 0.08); }
+    .catalog-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: var(--space-5);
+    }
+    .tab {
+      background: transparent; border: 1px solid var(--line); border-radius: 2px;
+      color: var(--text-soft); padding: 11px 20px;
+      font-family: var(--font-body); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .tab:hover { color: var(--gold); border-color: var(--line-gold); }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, #F0DFAE 0%, #D4A93C 45%, #A16207 100%);
+      color: #0A0908; border-color: transparent;
+    }
+    .catalog-grid {
+      display: grid; gap: var(--space-2);
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      min-height: 240px;
+    }
+    .cat-item {
+      background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 70%);
+      border: 1px solid var(--line); border-radius: 2px;
+      padding: var(--space-3) var(--space-2) var(--space-2);
+      text-align: center;
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: cat-in 0.55s var(--ease-out) both;
+    }
+    @keyframes cat-in { from { opacity: 0; transform: translateY(22px) scale(0.94); } }
+    .cat-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--line-gold);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.8), 0 0 28px -8px rgba(212, 169, 60, 0.25);
+    }
+    .cat-item svg { width: 88px; height: 88px; margin: 0 auto 12px; overflow: visible; }
+    .cat-item .hand-hour { transform: rotate(var(--hr, 0deg)); transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .cat-item .hand-min  { transform: rotate(var(--mn, 0deg)); transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .cat-item:hover .hand-hour { transform: rotate(calc(var(--hr, 0deg) + 360deg)); }
+    .cat-item:hover .hand-min  { transform: rotate(calc(var(--mn, 0deg) + 720deg)); }
+    .cat-id {
+      font-size: 13px; font-weight: 600; letter-spacing: var(--tracking-wide);
+      color: var(--text);
+    }
+    .cat-series { font-size: 10px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-faint); margin-top: 2px; }
+    .catalog-tagline {
+      font-family: var(--font-display); font-style: italic;
+      font-size: clamp(22px, 3vw, 30px); text-align: center;
+      color: var(--text-soft); max-width: 22em;
+      margin: var(--space-6) auto 0;
+    }
+    .catalog-tagline em { color: var(--gold); font-style: italic; }
+    .catalog-badges {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: var(--space-5); margin-top: var(--space-5);
+      padding-top: var(--space-4); border-top: 1px solid var(--line);
+    }
+    .badge {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      color: var(--text-faint); font-size: 11px; font-weight: 500;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      max-width: 110px; text-align: center;
+    }
+    .badge svg { width: 26px; height: 26px; color: var(--gold); }
+
+    /* ===== Giant outline strip ===== */
+    .strip {
+      overflow: hidden; padding: var(--space-4) 0;
+      border-top: 1px solid rgba(212, 169, 60, 0.08);
+      border-bottom: 1px solid rgba(212, 169, 60, 0.08);
+      background: var(--bg-raise);
+    }
+    .strip-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+    .strip-track span {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(64px, 10vw, 150px); line-height: 1.05;
+      white-space: nowrap; padding-right: 0.5em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(212, 169, 60, 0.35);
+    }
+    .strip-track span em { font-style: normal; -webkit-text-stroke: 0; color: rgba(212, 169, 60, 0.5); }
 
     /* ===== Craft ===== */
-    .craft { background: var(--color-sand); }
+    .craft { background: linear-gradient(180deg, var(--bg) 0%, #14100C 50%, var(--bg) 100%); }
     .craft-grid { display: grid; gap: var(--space-6); align-items: center; }
     @media (min-width: 900px) { .craft-grid { grid-template-columns: 1fr 1fr; } }
     .craft h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.15; margin-bottom: var(--space-3); }
-    .craft-intro { color: var(--color-secondary); max-width: 28em; margin-bottom: var(--space-4); }
+    .craft h2 em { color: var(--gold); }
+    .craft-intro { color: var(--text-soft); max-width: 28em; margin-bottom: var(--space-4); }
     .craft-list li { display: flex; gap: var(--space-2); align-items: flex-start; }
     .craft-list li + li { margin-top: var(--space-3); }
-    .craft-list svg { width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; color: var(--color-accent); }
+    .craft-list svg { width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; color: var(--gold); }
     .craft-list h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 2px; }
-    .craft-list p { color: var(--color-secondary); font-size: 14px; }
+    .craft-list p { color: var(--text-soft); font-size: 14px; }
     .movement-panel {
-      background: var(--color-ink-deep); border-radius: 2px;
+      position: relative;
+      background: var(--bg); border-radius: 2px;
+      border: 1px solid var(--line-gold);
+      box-shadow: 0 0 60px -20px rgba(212, 169, 60, 0.3), inset 0 0 80px -40px rgba(212, 169, 60, 0.25);
       padding: clamp(40px, 6vw, 56px); display: flex; justify-content: center;
       overflow: hidden;
     }
     .movement-panel svg { width: 100%; max-width: 384px; }
-    .gear-spin { transform-origin: 78px 88px; animation: gear-turn 24s linear infinite; }
+    .gear-spin { transform-box: view-box; transform-origin: 39% 44%; animation: gear-turn 24s linear infinite; }
     @keyframes gear-turn { to { transform: rotate(360deg); } }
+    .balance {
+      transform-box: view-box; transform-origin: 64% 66%;
+      animation: balance-swing 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes balance-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
 
     /* ===== Heritage ===== */
-    .heritage { background: var(--color-ink-deep); color: #fff; text-align: center; }
+    .heritage {
+      background: radial-gradient(800px 400px at 50% 0%, rgba(212, 169, 60, 0.07), transparent 70%), var(--bg);
+      text-align: center;
+    }
     .heritage-inner { max-width: 768px; margin: 0 auto; }
-    .quote-mark { width: 32px; height: 32px; margin: 0 auto var(--space-4); color: var(--color-accent-light); }
+    .quote-mark { width: 32px; height: 32px; margin: 0 auto var(--space-4); color: var(--gold); }
     blockquote {
       font-family: var(--font-display); font-style: italic;
       font-size: clamp(28px, 4vw, 38px); line-height: 1.3; font-weight: 500;
@@ -384,32 +564,34 @@
     }
     cite { font-style: normal; }
     .cite-name {
-      display: block; color: var(--color-accent-light);
+      display: block; color: var(--gold);
       font-size: 14px; font-weight: 600; letter-spacing: var(--tracking-wider); text-transform: uppercase;
     }
-    .cite-role { display: block; color: #A8A29E; font-size: 14px; margin-top: 4px; }
+    .cite-role { display: block; color: var(--text-faint); font-size: 14px; margin-top: 4px; }
     .heritage .hairline { margin-top: var(--space-6); }
     .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
-    .stat-num { font-family: var(--font-display); font-size: 40px; color: var(--color-accent-light); font-variant-numeric: tabular-nums; }
-    .stat-label { color: #A8A29E; font-size: 12px; letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-top: 4px; }
+    .stat-num { font-family: var(--font-display); font-size: 44px; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .stat-label { color: var(--text-faint); font-size: 12px; letter-spacing: var(--tracking-wide); text-transform: uppercase; margin-top: 4px; }
 
     /* ===== Newsletter ===== */
+    .newsletter { background: var(--bg-raise); border-top: 1px solid rgba(212, 169, 60, 0.08); }
     .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
     .newsletter-inner h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: var(--space-2); }
-    .newsletter-inner > p { color: var(--color-secondary); margin-bottom: var(--space-5); }
+    .newsletter-inner > p { color: var(--text-soft); margin-bottom: var(--space-5); }
     .signup { display: flex; flex-direction: column; gap: 12px; max-width: 448px; margin: 0 auto; }
     @media (min-width: 640px) { .signup { flex-direction: row; align-items: flex-start; } }
     .field { flex: 1; text-align: left; }
     .field input {
       width: 100%; height: 52px; padding: 0 20px;
       font-family: var(--font-body); font-size: 16px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border); border-radius: 2px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid #3A332B; border-radius: 2px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .field input::placeholder { color: #A8A29E; }
-    .field input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(161, 98, 7, 0.12); }
-    .field small { display: block; color: var(--color-secondary); font-size: 12px; margin-top: 8px; }
+    .field input::placeholder { color: var(--text-faint); }
+    .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 169, 60, 0.15); }
+    .field small { display: block; color: var(--text-faint); font-size: 12px; margin-top: 8px; }
     .signup .btn { height: 52px; padding-top: 0; padding-bottom: 0; line-height: 52px; flex-shrink: 0; }
 
     .sr-only {
@@ -418,20 +600,20 @@
     }
 
     /* ===== Footer ===== */
-    .site-footer { background: var(--color-ink-deep); color: #A8A29E; }
+    .site-footer { background: #070605; color: var(--text-faint); }
     .footer-grid { display: grid; gap: var(--space-5); padding: var(--space-6) 0; }
     @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
     .footer-brand p { font-size: 14px; max-width: 20em; }
     .footer-brand .brand { display: inline-block; margin-bottom: var(--space-2); }
     .footer-grid h3 {
-      color: #fff; font-size: 12px; font-weight: 600;
+      color: var(--text); font-size: 12px; font-weight: 600;
       letter-spacing: var(--tracking-wider); text-transform: uppercase;
       margin-bottom: var(--space-2);
     }
     .footer-grid nav li + li { margin-top: 10px; }
     .footer-grid nav a { display: inline-block; padding: 2px 0; font-size: 14px; transition: color 0.2s ease; }
-    .footer-grid nav a:hover { color: var(--color-accent-light); }
-    .footer-legal { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .footer-grid nav a:hover { color: var(--gold); }
+    .footer-legal { border-top: 1px solid rgba(212, 169, 60, 0.1); }
     .footer-legal .container {
       display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: space-between;
       padding-top: var(--space-3); padding-bottom: var(--space-3); font-size: 12px;
@@ -446,29 +628,65 @@
       transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
     }
     html.js .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
-    html.js .reveal-wipe {
+    /* Clip a child, not the observed element itself — a fully clipped target
+       never intersects, so the IntersectionObserver would never fire. */
+    html.js .reveal-wipe > * {
       clip-path: inset(0 0 100% 0);
       transition: clip-path 1s var(--ease-luxe);
     }
-    html.js .reveal-wipe.visible { clip-path: inset(0 0 0% 0); }
+    html.js .reveal-wipe.visible > * { clip-path: inset(0 0 0% 0); }
 
     @keyframes slow-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .sweep-second { transform-origin: 100px 100px; animation: slow-sweep 60s linear infinite; }
+    .sweep-second { transform-box: view-box; transform-origin: 50% 50%; animation: slow-sweep 60s linear infinite; }
 
-    /* ===== Reduced motion: everything readable instantly, nothing moves ===== */
+    /* ===== Mobile: clean and minimal, motion stays ===== */
+    @media (max-width: 767px) {
+      .section { padding: var(--space-6) 0; }
+      .section-head { margin-bottom: var(--space-5); }
+      .hero-inner { padding: 116px 0 var(--space-6); }
+      .hero-tagline { margin-bottom: var(--space-5); }
+      .hero-glow-1, .hero-glow-2 { opacity: 0.12; }
+      .orbit { display: none; }
+      .glass-ring { padding: 30px; box-shadow: 0 0 50px -18px rgba(212, 169, 60, 0.3); }
+      .hero-watch { width: 210px; }
+      .hero-stats { gap: var(--space-4); margin-top: var(--space-5); }
+      .strip { display: none; }
+      .watch-glow { display: none; }
+      .watch-card { padding: var(--space-3) var(--space-3) var(--space-2); }
+      .catalog-tabs { gap: 8px; }
+      .tab { padding: 9px 14px; font-size: 11px; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cat-item svg { width: 70px; height: 70px; margin-bottom: 10px; }
+      .cat-series { display: none; }
+      .catalog-badges { gap: var(--space-3) var(--space-4); }
+      .movement-panel { box-shadow: none; }
+      .stat-num { font-size: 34px; }
+      .footer-grid { gap: var(--space-4); padding: var(--space-5) 0; }
+    }
+
+    /* ===== Reduced motion ===== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .loader { display: none; }
-      html.js .hero .eyebrow, html.js .hero-copy, html.js .hero-ctas,
-      html.js .hero-stats, html.js .hero-visual { opacity: 1; animation: none; }
-      html.js .hero h1 .w { transform: none; animation: none; }
+      html.js .hero .eyebrow, html.js .hero-tagline, html.js .hero-copy,
+      html.js .hero-ctas, html.js .hero-stats, html.js .hero-visual { opacity: 1; animation: none; }
+      html.js .mega .ml { transform: none; animation: none; -webkit-text-fill-color: unset; color: var(--gold); background: none; }
+      .gold-text { animation: none; }
+      .loader-brand span { animation: none; }
       html.js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
-      html.js .reveal-wipe { clip-path: none; transition: none; }
+      html.js .reveal-wipe > * { clip-path: none; transition: none; }
       .hairline { transform: scaleX(1); transition: none; }
-      .sweep-second, .hero-watch, .gear-spin { animation: none; }
-      .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
-      .press-set:last-child { display: none; }
-      .watch-card, .watch-svg, .btn, .site-header { transition: none; }
+      .sweep-second, .hero-watch, .gear-spin, .balance, .orbit, .watch-glow { animation: none; }
+      .marquee-track, .strip-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .press-set:last-child, .strip-track span:last-child { display: none; }
+      .watch-card, .watch-svg, .btn, .site-header,
+      .watch-svg .hand-hour, .watch-svg .hand-min, .hero-watch .hand-hour, .hero-watch .hand-min { transition: none; }
+      .watch-card:hover .hand-hour { transform: rotate(var(--hr, 0deg)); }
+      .watch-card:hover .hand-min  { transform: rotate(var(--mn, 0deg)); }
+      .cat-item { animation: none; }
+      .cat-item, .cat-item .hand-hour, .cat-item .hand-min { transition: none; }
+      .cat-item:hover .hand-hour { transform: rotate(var(--hr, 0deg)); }
+      .cat-item:hover .hand-min  { transform: rotate(var(--mn, 0deg)); }
       .cursor-dot, .cursor-ring { display: none; }
     }
   </style>
@@ -493,9 +711,10 @@
   <!-- ===== NAV ===== -->
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
-      <a href="#" class="brand">LA POEDGAR</a>
+      <a href="#" class="brand gold-text">LA POEDGAR</a>
       <ul class="nav-links">
         <li><a href="#collection">Collection</a></li>
+        <li><a href="#catalog">Catalog</a></li>
         <li><a href="#craft">Craftsmanship</a></li>
         <li><a href="#heritage">Heritage</a></li>
       </ul>
@@ -509,55 +728,63 @@
     <section class="hero">
       <div class="hero-glow-1" data-parallax="0.18" aria-hidden="true"></div>
       <div class="hero-glow-2" data-parallax="-0.12" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow on-dark">Est. 1948 · Geneva</p>
-          <h1 aria-label="Time, mastered by hand.">
-            <span class="line" aria-hidden="true"><span class="w">Time,</span> <span class="w">mastered</span></span>
-            <span class="line" aria-hidden="true"><em><span class="w">by</span> <span class="w">hand.</span></em></span>
+      <div class="container hero-inner">
+        <p class="eyebrow" style="text-align: center;">Est. 1948 · Geneva · Haute Horlogerie</p>
+        <div class="mega-wrap">
+          <h1 class="mega" aria-label="La Poedgar">
+            <span class="ml" aria-hidden="true">L</span><span class="ml" aria-hidden="true">A</span><span class="ml" aria-hidden="true">&nbsp;</span><span class="ml" aria-hidden="true">P</span><span class="ml" aria-hidden="true">O</span><span class="ml" aria-hidden="true">E</span><span class="ml" aria-hidden="true">D</span><span class="ml" aria-hidden="true">G</span><span class="ml" aria-hidden="true">A</span><span class="ml" aria-hidden="true">R</span>
           </h1>
-          <p class="hero-copy">Each La Poedgar timepiece is assembled by a single watchmaker over 400 hours — a mechanical heirloom built for the next century.</p>
-          <div class="hero-ctas">
-            <a href="#collection" class="btn btn-gold" data-magnetic>Explore the Collection</a>
-            <a href="#craft" class="btn btn-ghost" data-magnetic>Our Craft</a>
-          </div>
-          <dl class="hero-stats">
-            <div><dt>Movement</dt><dd>In-house</dd></div>
-            <div><dt>Pieces / year</dt><dd>1,200</dd></div>
-            <div><dt>Warranty</dt><dd>5 years</dd></div>
-          </dl>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="glass-ring" data-tilt data-tilt-max="7">
-            <svg class="hero-watch" viewBox="0 0 200 200" role="img" aria-label="La Poedgar Calibre One watch with black dial and gold indices">
-              <defs>
-                <linearGradient id="caseGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#E8C767"/><stop offset="50%" stop-color="#A16207"/><stop offset="100%" stop-color="#7A4B05"/>
-                </linearGradient>
-                <radialGradient id="dialDark" cx="0.35" cy="0.3" r="1">
-                  <stop offset="0%" stop-color="#3B3733"/><stop offset="100%" stop-color="#12100E"/>
-                </radialGradient>
-              </defs>
-              <circle cx="100" cy="100" r="96" fill="url(#caseGold)"/>
-              <circle cx="100" cy="100" r="88" fill="#0C0A09"/>
-              <circle cx="100" cy="100" r="84" fill="url(#dialDark)"/>
-              <g stroke="#D4A93C" stroke-width="2">
-                <line x1="100" y1="22" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="178"/>
-                <line x1="22" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="178" y2="100"/>
-              </g>
-              <g stroke="#8C7A4E" stroke-width="1.2">
-                <line x1="139" y1="32.4" x2="133" y2="42.8"/><line x1="167.6" y1="61" x2="157.2" y2="67"/>
-                <line x1="167.6" y1="139" x2="157.2" y2="133"/><line x1="139" y1="167.6" x2="133" y2="157.2"/>
-                <line x1="61" y1="167.6" x2="67" y2="157.2"/><line x1="32.4" y1="139" x2="42.8" y2="133"/>
-                <line x1="32.4" y1="61" x2="42.8" y2="67"/><line x1="61" y1="32.4" x2="67" y2="42.8"/>
-              </g>
-              <text x="100" y="64" text-anchor="middle" fill="#D4A93C" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.5">LA POEDGAR</text>
-              <text x="100" y="146" text-anchor="middle" fill="#8C7A4E" font-family="Georgia, serif" font-size="7" letter-spacing="2">AUTOMATIC</text>
-              <line x1="100" y1="100" x2="70" y2="76" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
-              <line x1="100" y1="100" x2="126" y2="140" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
-              <line class="sweep-second" x1="100" y1="112" x2="100" y2="38" stroke="#D4A93C" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="100" cy="100" r="4" fill="#D4A93C"/>
-            </svg>
+        <p class="hero-tagline">Time, mastered <em>by hand.</em></p>
+
+        <div class="hero-grid">
+          <div>
+            <p class="hero-copy">Each La Poedgar timepiece is assembled by a single watchmaker over 400 hours — a mechanical heirloom built for the next century.</p>
+            <div class="hero-ctas">
+              <a href="#collection" class="btn btn-gold" data-magnetic>Explore the Collection</a>
+              <a href="#craft" class="btn btn-ghost" data-magnetic>Our Craft</a>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>Movement</dt><dd>In-house</dd></div>
+              <div><dt>Pieces / year</dt><dd>1,200</dd></div>
+              <div><dt>Warranty</dt><dd>5 years</dd></div>
+            </dl>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="watch-stage">
+              <div class="orbit"></div>
+              <div class="glass-ring" data-tilt data-tilt-max="7">
+                <svg class="hero-watch" viewBox="0 0 200 200" role="img" aria-label="La Poedgar Calibre One watch showing the current time">
+                  <defs>
+                    <linearGradient id="caseGold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#E8C767"/><stop offset="50%" stop-color="#A16207"/><stop offset="100%" stop-color="#7A4B05"/>
+                    </linearGradient>
+                    <radialGradient id="dialDark" cx="0.35" cy="0.3" r="1">
+                      <stop offset="0%" stop-color="#3B3733"/><stop offset="100%" stop-color="#12100E"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="96" fill="url(#caseGold)"/>
+                  <circle cx="100" cy="100" r="88" fill="#0C0A09"/>
+                  <circle cx="100" cy="100" r="84" fill="url(#dialDark)"/>
+                  <g stroke="#D4A93C" stroke-width="2">
+                    <line x1="100" y1="22" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="178"/>
+                    <line x1="22" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="178" y2="100"/>
+                  </g>
+                  <g stroke="#8C7A4E" stroke-width="1.2">
+                    <line x1="139" y1="32.4" x2="133" y2="42.8"/><line x1="167.6" y1="61" x2="157.2" y2="67"/>
+                    <line x1="167.6" y1="139" x2="157.2" y2="133"/><line x1="139" y1="167.6" x2="133" y2="157.2"/>
+                    <line x1="61" y1="167.6" x2="67" y2="157.2"/><line x1="32.4" y1="139" x2="42.8" y2="133"/>
+                    <line x1="32.4" y1="61" x2="42.8" y2="67"/><line x1="61" y1="32.4" x2="67" y2="42.8"/>
+                  </g>
+                  <text x="100" y="64" text-anchor="middle" fill="#D4A93C" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.5">LA POEDGAR</text>
+                  <text x="100" y="146" text-anchor="middle" fill="#8C7A4E" font-family="Georgia, serif" font-size="7" letter-spacing="2">AUTOMATIC</text>
+                  <line class="hand hand-hour" x1="100" y1="100" x2="100" y2="60" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
+                  <line class="hand hand-min" x1="100" y1="100" x2="100" y2="42" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
+                  <line class="sweep-second" x1="100" y1="112" x2="100" y2="38" stroke="#D4A93C" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="100" cy="100" r="4" fill="#D4A93C"/>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -594,19 +821,20 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">The Calibre Collection</p>
-          <h2>Four expressions of precision</h2>
+          <h2>Four expressions of <span class="gold-text">precision</span></h2>
           <div class="hairline" style="margin-top: 20px;"></div>
         </div>
 
         <div class="card-grid">
           <article class="watch-card reveal" data-tilt data-tilt-max="9">
             <div class="watch-figure">
-              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre One — gold case, black dial">
+              <div class="watch-glow" aria-hidden="true"></div>
+              <svg class="watch-svg" viewBox="0 0 200 200" style="--hr: 305deg; --mn: 60deg;" role="img" aria-label="Calibre One — gold case, black dial">
                 <circle cx="100" cy="100" r="92" fill="url(#caseGold)"/>
                 <circle cx="100" cy="100" r="82" fill="#12100E"/>
                 <g stroke="#D4A93C" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
-                <line x1="100" y1="100" x2="74" y2="80" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
-                <line x1="100" y1="100" x2="122" y2="134" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
+                <line class="hand hand-hour" x1="100" y1="100" x2="100" y2="64" stroke="#EDE3C8" stroke-width="4" stroke-linecap="round"/>
+                <line class="hand hand-min" x1="100" y1="100" x2="100" y2="46" stroke="#EDE3C8" stroke-width="3" stroke-linecap="round"/>
                 <circle cx="100" cy="100" r="3.5" fill="#D4A93C"/>
               </svg>
             </div>
@@ -620,7 +848,8 @@
 
           <article class="watch-card reveal" data-tilt data-tilt-max="9" style="transition-delay: 80ms;">
             <div class="watch-figure">
-              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Azur — steel case, deep blue dial">
+              <div class="watch-glow" style="animation-delay: 0.8s;" aria-hidden="true"></div>
+              <svg class="watch-svg" viewBox="0 0 200 200" style="--hr: 130deg; --mn: 280deg;" role="img" aria-label="Calibre Azur — steel case, deep blue dial">
                 <defs>
                   <linearGradient id="caseSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E7E5E4"/><stop offset="50%" stop-color="#A8A29E"/><stop offset="100%" stop-color="#57534E"/></linearGradient>
                   <radialGradient id="dialBlue" cx="0.35" cy="0.3" r="1"><stop offset="0%" stop-color="#1E3A5F"/><stop offset="100%" stop-color="#0B1526"/></radialGradient>
@@ -628,8 +857,8 @@
                 <circle cx="100" cy="100" r="92" fill="url(#caseSteel)"/>
                 <circle cx="100" cy="100" r="82" fill="url(#dialBlue)"/>
                 <g stroke="#E7E5E4" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
-                <line x1="100" y1="100" x2="80" y2="72" stroke="#F5F5F4" stroke-width="4" stroke-linecap="round"/>
-                <line x1="100" y1="100" x2="130" y2="118" stroke="#F5F5F4" stroke-width="3" stroke-linecap="round"/>
+                <line class="hand hand-hour" x1="100" y1="100" x2="100" y2="64" stroke="#F5F5F4" stroke-width="4" stroke-linecap="round"/>
+                <line class="hand hand-min" x1="100" y1="100" x2="100" y2="46" stroke="#F5F5F4" stroke-width="3" stroke-linecap="round"/>
                 <circle cx="100" cy="100" r="3.5" fill="#E7E5E4"/>
               </svg>
             </div>
@@ -643,12 +872,13 @@
 
           <article class="watch-card reveal" data-tilt data-tilt-max="9" style="transition-delay: 160ms;">
             <div class="watch-figure">
-              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Blanc — steel case, porcelain white dial">
+              <div class="watch-glow" style="animation-delay: 1.6s;" aria-hidden="true"></div>
+              <svg class="watch-svg" viewBox="0 0 200 200" style="--hr: 220deg; --mn: 150deg;" role="img" aria-label="Calibre Blanc — steel case, porcelain white dial">
                 <circle cx="100" cy="100" r="92" fill="url(#caseSteel)"/>
                 <circle cx="100" cy="100" r="82" fill="#FAF7F0"/>
                 <g stroke="#44403C" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
-                <line x1="100" y1="100" x2="72" y2="88" stroke="#1C1917" stroke-width="4" stroke-linecap="round"/>
-                <line x1="100" y1="100" x2="112" y2="62" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+                <line class="hand hand-hour" x1="100" y1="100" x2="100" y2="64" stroke="#1C1917" stroke-width="4" stroke-linecap="round"/>
+                <line class="hand hand-min" x1="100" y1="100" x2="100" y2="46" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
                 <circle cx="100" cy="100" r="3.5" fill="#A16207"/>
               </svg>
             </div>
@@ -662,7 +892,8 @@
 
           <article class="watch-card reveal" data-tilt data-tilt-max="9" style="transition-delay: 240ms;">
             <div class="watch-figure">
-              <svg class="watch-svg" viewBox="0 0 200 200" role="img" aria-label="Calibre Verde — rose gold case, forest green dial">
+              <div class="watch-glow" style="animation-delay: 2.4s;" aria-hidden="true"></div>
+              <svg class="watch-svg" viewBox="0 0 200 200" style="--hr: 40deg; --mn: 330deg;" role="img" aria-label="Calibre Verde — rose gold case, forest green dial">
                 <defs>
                   <linearGradient id="caseRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F0C9A8"/><stop offset="50%" stop-color="#B76E4E"/><stop offset="100%" stop-color="#8A4A32"/></linearGradient>
                   <radialGradient id="dialGreen" cx="0.35" cy="0.3" r="1"><stop offset="0%" stop-color="#2D4A3A"/><stop offset="100%" stop-color="#101F17"/></radialGradient>
@@ -670,8 +901,8 @@
                 <circle cx="100" cy="100" r="92" fill="url(#caseRose)"/>
                 <circle cx="100" cy="100" r="82" fill="url(#dialGreen)"/>
                 <g stroke="#F0C9A8" stroke-width="2"><line x1="100" y1="28" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="172"/><line x1="28" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="172" y2="100"/></g>
-                <line x1="100" y1="100" x2="118" y2="74" stroke="#F5E9DC" stroke-width="4" stroke-linecap="round"/>
-                <line x1="100" y1="100" x2="68" y2="112" stroke="#F5E9DC" stroke-width="3" stroke-linecap="round"/>
+                <line class="hand hand-hour" x1="100" y1="100" x2="100" y2="64" stroke="#F5E9DC" stroke-width="4" stroke-linecap="round"/>
+                <line class="hand hand-min" x1="100" y1="100" x2="100" y2="46" stroke="#F5E9DC" stroke-width="3" stroke-linecap="round"/>
                 <circle cx="100" cy="100" r="3.5" fill="#F0C9A8"/>
               </svg>
             </div>
@@ -683,6 +914,60 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== CATALOG ===== -->
+    <section id="catalog" class="section catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Luxury Collection · Timeless Elegance</p>
+          <h2>The complete <span class="gold-text">catalog</span></h2>
+          <div class="hairline" style="margin-top: 20px;"></div>
+        </div>
+
+        <div class="catalog-tabs reveal" role="tablist" aria-label="Catalog series">
+          <button type="button" class="tab" role="tab" aria-selected="true" data-series="chronograph">Chronograph</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-series="classic">Classic</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-series="dress">Luxury &amp; Dress</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-series="special">Special Design</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-series="leather">Leather Strap</button>
+        </div>
+
+        <div class="catalog-grid reveal" aria-live="polite"></div>
+
+        <p class="catalog-tagline">Time is more than measurement. <em>It is a statement of style.</em></p>
+
+        <div class="catalog-badges reveal">
+          <div class="badge">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4.5v9L12 21l-7-4.5v-9L12 3zm0 0v18M5 7.5l14 9M19 7.5l-14 9"/></svg>
+            Sapphire Crystal
+          </div>
+          <div class="badge">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z"/></svg>
+            Water Resistant 3ATM
+          </div>
+          <div class="badge">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 3.94l1.06-1.06a2 2 0 012.83 0l6.89 6.89a2 2 0 010 2.83l-1.06 1.06M3 21l6-6m-3.5-1.5L14 5l5 5-8.5 8.5L5.5 13.5z"/></svg>
+            Stainless Steel
+          </div>
+          <div class="badge">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M8 9.5C9 8.5 10.5 8 12 8"/></svg>
+            Hardlex Glass
+          </div>
+          <div class="badge">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10l2.1 2.1m0-14.2l-2.1 2.1m-10 10l-2.1 2.1"/></svg>
+            Precise Movement
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GIANT OUTLINE STRIP ===== -->
+    <section class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>LA POEDGAR <em>·</em> HAUTE HORLOGERIE <em>·</em> GENÈVE <em>·</em>&nbsp;</span>
+        <span>LA POEDGAR <em>·</em> HAUTE HORLOGERIE <em>·</em> GENÈVE <em>·</em>&nbsp;</span>
       </div>
     </section>
 
@@ -710,7 +995,7 @@
         </div>
         <div class="reveal reveal-wipe" style="transition-delay: 120ms;">
           <figure class="movement-panel">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Exploded view of a mechanical watch movement with gears and balance wheel">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Watch movement with turning gears and oscillating balance wheel">
               <defs>
                 <linearGradient id="gearGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D4A93C"/><stop offset="100%" stop-color="#8A5406"/></linearGradient>
               </defs>
@@ -730,10 +1015,12 @@
                 <circle cx="134" cy="70" r="18"/><circle cx="134" cy="70" r="10"/>
                 <line x1="134" y1="52" x2="134" y2="88"/><line x1="116" y1="70" x2="152" y2="70"/>
               </g>
-              <circle cx="128" cy="132" r="24" fill="none" stroke="#D4A93C" stroke-width="2.5"/>
-              <circle cx="128" cy="132" r="17" fill="none" stroke="#D4A93C" stroke-width="1" opacity="0.6"/>
-              <path d="M111 132 Q 128 118 145 132" fill="none" stroke="#D4A93C" stroke-width="1.5"/>
-              <circle cx="128" cy="132" r="4" fill="#D4A93C"/>
+              <g class="balance">
+                <circle cx="128" cy="132" r="24" fill="none" stroke="#D4A93C" stroke-width="2.5"/>
+                <circle cx="128" cy="132" r="17" fill="none" stroke="#D4A93C" stroke-width="1" opacity="0.6"/>
+                <path d="M111 132 Q 128 118 145 132" fill="none" stroke="#D4A93C" stroke-width="1.5"/>
+                <circle cx="128" cy="132" r="4" fill="#D4A93C"/>
+              </g>
               <g stroke="#57534E" stroke-width="1.5"><line x1="60" y1="150" x2="96" y2="150"/><line x1="60" y1="150" x2="60" y2="142"/><line x1="96" y1="150" x2="96" y2="142"/></g>
             </svg>
             <figcaption class="sr-only">Calibre LP-01 movement architecture</figcaption>
@@ -761,7 +1048,7 @@
     </section>
 
     <!-- ===== NEWSLETTER ===== -->
-    <section class="section">
+    <section class="section newsletter">
       <div class="container newsletter-inner reveal">
         <p class="eyebrow">Private Salon</p>
         <h2>Be first to the next release</h2>
@@ -782,13 +1069,14 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <span class="brand">LA POEDGAR</span>
+        <span class="brand gold-text">LA POEDGAR</span>
         <p>Haute horlogerie from Geneva since 1948. Twelve hundred watches a year — never one more.</p>
       </div>
       <nav aria-label="Footer — Maison">
         <h3>Maison</h3>
         <ul>
           <li><a href="#collection">Collection</a></li>
+          <li><a href="#catalog">Catalog</a></li>
           <li><a href="#craft">Craftsmanship</a></li>
           <li><a href="#heritage">Heritage</a></li>
         </ul>
@@ -814,6 +1102,19 @@
     (function () {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      /* ----- Hero watch keeps real time ----- */
+      const hourHand = document.querySelector('.hero-watch .hand-hour');
+      const minHand = document.querySelector('.hero-watch .hand-min');
+      const setWatchTime = () => {
+        const now = new Date();
+        const m = now.getMinutes() + now.getSeconds() / 60;
+        const h = (now.getHours() % 12) + m / 60;
+        hourHand.style.transform = 'rotate(' + (h * 30) + 'deg)';
+        minHand.style.transform = 'rotate(' + (m * 6) + 'deg)';
+      };
+      setWatchTime();
+      setInterval(setWatchTime, 10000);
 
       /* ----- Scroll reveals ----- */
       const targets = document.querySelectorAll('.reveal');
@@ -853,6 +1154,79 @@
           });
         }, { threshold: 0.6 });
         counters.forEach(el => cio.observe(el));
+      }
+
+      /* ----- Catalog (series, colorways and model numbers from the La Poedgar catalog) ----- */
+      const CASES = { gold: 'url(#caseGold)', steel: 'url(#caseSteel)', rose: 'url(#caseRose)' };
+      const DIALS = {
+        black: '#12100E', blue: 'url(#dialBlue)', green: 'url(#dialGreen)',
+        white: '#FAF7F0', silver: '#D8D5D0', champagne: '#E8D9A8', brown: '#3A241C'
+      };
+      const LIGHT_DIALS = ['white', 'silver', 'champagne'];
+      const SERIES = {
+        chronograph: { label: 'Chronograph Series', chrono: true, models: [
+          'T582', 'T581', 'T583', 'T585', 'T586', 'T637', 'T587', 'T607',
+          'T606', 'T737', 'T608', 'T738', 'T609', 'T638', 'T610', 'T744',
+          'T639', 'T749', 'T611', 'T739', 'T741', 'T316', 'T317', 'T318'] },
+        classic: { label: 'Classic Series', models: [
+          'T334', 'T335', 'T336', 'T346', 'T347', 'T348', 'T349', 'T350',
+          'T192', 'T269', 'T282', 'T283', 'T299', 'T300', 'T301', 'T316', 'T317'] },
+        dress: { label: 'Luxury & Dress Series', models: [
+          'T677', 'T825', 'T827', 'T547', 'T192', 'T269', 'T281', 'T282',
+          'T283', 'T299', 'T300', 'T301', 'T316', 'T317', 'T318', 'T334',
+          'T335', 'T336', 'T345', 'T346', 'T347', 'T348'] },
+        special: { label: 'Special Design Series', square: true, models: [
+          'LP-T01', 'LP-T02', 'LP-T03', 'T334', 'T824', 'T820', 'T878',
+          'T875', 'T684', 'T752', 'T823', 'T826', 'T825', 'T827', 'T547', 'T192', 'T269'] },
+        leather: { label: 'Leather Strap Collection', leather: true, models: [
+          'T270', 'T351', 'T352', 'T315'] }
+      };
+      const caseKeys = ['gold', 'steel', 'rose'];
+      const dialKeys = ['black', 'blue', 'green', 'white', 'silver', 'champagne'];
+      const hashCode = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+
+      const watchSvg = (id, opts) => {
+        const h = hashCode(id + (opts.square ? 'sq' : ''));
+        const caseFill = CASES[caseKeys[h % 3]];
+        const dialKey = dialKeys[h % 6];
+        const dialFill = DIALS[dialKey];
+        const handColor = LIGHT_DIALS.indexOf(dialKey) >= 0 ? '#1C1917' : '#EDE3C8';
+        const hr = (h % 12) * 30 + 15, mn = ((h >> 4) % 12) * 30;
+        const square = opts.square && h % 3 !== 1;
+        let s = '<svg viewBox="0 0 200 200" style="--hr:' + hr + 'deg; --mn:' + mn + 'deg;" aria-hidden="true">';
+        if (opts.leather) s += '<rect x="80" y="-6" width="40" height="34" rx="8" fill="#4A2E1C"/><rect x="80" y="172" width="40" height="34" rx="8" fill="#4A2E1C"/>';
+        s += square
+          ? '<rect x="16" y="16" width="168" height="168" rx="30" fill="' + caseFill + '"/><rect x="30" y="30" width="140" height="140" rx="22" fill="' + dialFill + '"/>'
+          : '<circle cx="100" cy="100" r="88" fill="' + caseFill + '"/><circle cx="100" cy="100" r="76" fill="' + dialFill + '"/>';
+        s += '<g stroke="' + handColor + '" stroke-width="2" opacity="0.75">'
+          + '<line x1="100" y1="34" x2="100" y2="44"/><line x1="100" y1="156" x2="100" y2="166"/>'
+          + '<line x1="34" y1="100" x2="44" y2="100"/><line x1="156" y1="100" x2="166" y2="100"/></g>';
+        if (opts.chrono) {
+          s += '<g fill="none" stroke="' + handColor + '" stroke-width="1.5" opacity="0.6">'
+            + '<circle cx="100" cy="74" r="11"/><circle cx="76" cy="116" r="11"/><circle cx="124" cy="116" r="11"/></g>';
+        }
+        s += '<line class="hand hand-hour" x1="100" y1="100" x2="100" y2="66" stroke="' + handColor + '" stroke-width="4" stroke-linecap="round"/>'
+          + '<line class="hand hand-min" x1="100" y1="100" x2="100" y2="50" stroke="' + handColor + '" stroke-width="3" stroke-linecap="round"/>'
+          + '<circle cx="100" cy="100" r="3.5" fill="#D4A93C"/></svg>';
+        return s;
+      };
+
+      const grid = document.querySelector('.catalog-grid');
+      const tabs = document.querySelectorAll('.catalog-tabs .tab');
+      const renderSeries = key => {
+        const series = SERIES[key];
+        grid.innerHTML = series.models.map((id, i) =>
+          '<div class="cat-item" style="animation-delay:' + (reduced ? 0 : i * 35) + 'ms">'
+          + watchSvg(id, series)
+          + '<p class="cat-id">' + id + '</p><p class="cat-series">' + series.label + '</p></div>'
+        ).join('');
+      };
+      if (grid) {
+        renderSeries('chronograph');
+        tabs.forEach(tab => tab.addEventListener('click', () => {
+          tabs.forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+          renderSeries(tab.dataset.series);
+        }));
       }
 
       /* ----- Scroll progress + hide-on-scroll nav + hero parallax ----- */
