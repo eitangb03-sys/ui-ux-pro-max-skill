@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Fleetline — subscription confirmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --primary:#7C3AED; --fg:#1E1B4B; --muted:#4C4877; --border:#DDD6FE; --bg:#FAF5FF; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--fg); min-height:100dvh; display:grid; place-items:center; padding:24px; }
+.card { background:#fff; border:1px solid var(--border); border-radius:28px; box-shadow:0 16px 48px rgba(124,58,237,.14); padding:56px 40px; max-width:520px; text-align:center; }
+.ring { width:72px; height:72px; margin:0 auto 24px; border-radius:50%; background:rgba(5,150,105,.12); color:#059669; display:grid; place-items:center; }
+h1 { font-family:'Calistoga',serif; font-weight:400; font-size:2rem; margin-bottom:12px; }
+p { color:var(--muted); margin-bottom:8px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; margin-top:24px; border-radius:999px; background:linear-gradient(135deg,#7C3AED,#6D28D9); color:#fff; font-weight:600; text-decoration:none; box-shadow:0 8px 24px rgba(124,58,237,.32); }
+.demo { display:none; margin-top:16px; font-size:.8125rem; background:#ECEEF9; border-radius:12px; padding:10px 16px; color:var(--muted); }
+:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ring" aria-hidden="true">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  </div>
+  <h1>You're in</h1>
+  <p>Your Fleetline Growth trial is active. Check your inbox for your console invite — your first agent can be connected in about 12 minutes.</p>
+  <a class="btn" href="/">Back to site</a>
+  <p class="demo" id="demoNote">Demo mode: no real payment was processed. Set <code>STRIPE_SECRET_KEY</code> to enable live checkout.</p>
+</main>
+<script>
+if (new URLSearchParams(location.search).get('demo')) document.getElementById('demoNote').style.display = 'block';
+</script>
+</body>
+</html>
