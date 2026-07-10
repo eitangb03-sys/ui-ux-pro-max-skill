@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrendIL Ad Scene</title>
+<style>
+/* Сцены рекламного ролика 9:16 (1080x1920, рендер с deviceScaleFactor=2 => 2160x3840) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body {
+  font-family: 'Rubik', 'Noto Sans Hebrew', 'DejaVu Sans', sans-serif;
+  color: #fff; direction: rtl;
+  display: grid; place-items: center;
+}
+.scene { width: 1080px; height: 1920px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 90px; text-align: center; }
+.noise::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 80% 6%, rgba(255,255,255,.16), transparent 60%),
+    radial-gradient(760px 560px at 12% 94%, rgba(0,0,0,.25), transparent 60%);
+}
+.brand-chip {
+  position: absolute; top: 70px; inset-inline-start: 50%; transform: translateX(50%);
+  display: inline-flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(6px); border-radius: 999px; padding: 14px 34px;
+  font-weight: 800; font-size: 34px; letter-spacing: .02em;
+}
+.brand-chip svg { width: 34px; height: 34px; }
+.icon-big { filter: drop-shadow(0 30px 60px rgba(0,0,0,.35)); }
+.hook-label {
+  display: inline-block; background: #fff; color: #E11D48;
+  font-weight: 800; font-size: 40px; padding: 14px 44px; border-radius: 999px;
+  margin-bottom: 60px; box-shadow: 0 18px 44px rgba(0,0,0,.28);
+}
+h1 { font-size: 108px; font-weight: 800; line-height: 1.12; text-shadow: 0 8px 40px rgba(0,0,0,.3); }
+h1 .u { text-decoration: underline; text-decoration-thickness: 10px; text-underline-offset: 16px; }
+.sub { font-size: 46px; font-weight: 500; opacity: .92; margin-top: 48px; line-height: 1.4; }
+.pname { font-size: 76px; font-weight: 800; margin-top: 64px; text-shadow: 0 8px 40px rgba(0,0,0,.3); }
+.benefits { display: grid; gap: 38px; margin-top: 80px; width: 100%; }
+.benefit {
+  display: flex; align-items: center; gap: 30px; text-align: start;
+  background: rgba(255,255,255,.13); border: 2px solid rgba(255,255,255,.3);
+  border-radius: 34px; padding: 38px 44px; font-size: 48px; font-weight: 600;
+  box-shadow: 0 14px 36px rgba(0,0,0,.18);
+}
+.benefit .chk {
+  width: 74px; height: 74px; flex: none; border-radius: 50%;
+  background: #fff; color: #059669; display: grid; place-items: center;
+}
+.stars-row { display: flex; gap: 14px; justify-content: center; margin: 70px 0 30px; }
+.stars-row svg { width: 92px; height: 92px; color: #FFD34D; filter: drop-shadow(0 10px 24px rgba(0,0,0,.3)); }
+.rating-big { font-size: 120px; font-weight: 800; }
+.rating-sub { font-size: 50px; font-weight: 600; opacity: .92; margin-top: 22px; }
+.proof-pill {
+  margin-top: 70px; display: inline-flex; align-items: center; gap: 22px;
+  background: rgba(255,255,255,.95); color: #331020; border-radius: 999px;
+  padding: 26px 54px; font-size: 44px; font-weight: 700; box-shadow: 0 18px 44px rgba(0,0,0,.3);
+}
+.proof-pill svg { color: #059669; width: 48px; height: 48px; }
+.price-was { font-size: 66px; font-weight: 600; opacity: .8; text-decoration: line-through; }
+.price-now { font-size: 200px; font-weight: 800; line-height: 1; margin: 20px 0; text-shadow: 0 12px 50px rgba(0,0,0,.35); }
+.save-chip {
+  display: inline-block; background: #FFD34D; color: #7A2E0E;
+  font-size: 52px; font-weight: 800; padding: 18px 52px; border-radius: 999px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.3);
+}
+.cta-btn {
+  margin-top: 90px; background: #fff; color: #E11D48;
+  font-size: 62px; font-weight: 800; padding: 42px 96px; border-radius: 999px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.urgency { margin-top: 46px; font-size: 42px; font-weight: 700; background: rgba(0,0,0,.32); border-radius: 999px; padding: 18px 46px; }
+.site { position: absolute; bottom: 76px; inset-inline-start: 50%; transform: translateX(50%); font-size: 40px; font-weight: 700; opacity: .95; letter-spacing: .03em; }
+.free-ship { margin-top: 40px; font-size: 40px; font-weight: 600; opacity: .95; }
+</style>
+</head>
+<body>
+<script src="../catalog.js"></script>
+<script>
+/* Вирусный копирайтинг: хук + выгоды на каждый товар */
+const AD_COPY = {
+  'neck-fan':      { hook: 'עצרו הכל', line: 'ככה שורדים את הקיץ הישראלי', benefits: ['16 שעות סוללה ברצף', 'שקט לחלוטין — בלי להבים', 'קל כמו סמארטפון'] },
+  'led-mask':      { hook: 'הסוד נחשף', line: 'מכון יופי? <span class="u">בבית שלכם</span>', benefits: ['7 מצבי אור טיפוליים', 'תוצאות תוך שבועיים', 'שליש ממחיר של טיפול אחד'] },
+  'magsafe-bank':  { hook: 'די לסוללה חלשה', line: 'הטלפון מת? <span class="u">לא אצלכם</span>', benefits: ['נצמד מגנטית בשנייה', 'טעינה אלחוטית 15W', 'דק — נכנס לכל כיס'] },
+  'massage-gun':   { hook: 'הגב יגיד תודה', line: 'מעסה פרטי בכף היד', benefits: ['4 ראשי עיסוי מתחלפים', '6 עוצמות — עד עמוק ברקמה', 'שקט. אפשר גם במשרד'] },
+  'sunset-lamp':   { hook: 'הפריט הויראלי', line: 'שקיעה בסלון. <span class="u">כל ערב</span>', benefits: ['16 צבעים + שלט', 'סטוריז שכולם ישאלו עליהם', 'מתאימה לכל חדר'] },
+  'beach-mat':     { hook: 'חובה לים', line: 'החול נשאר בחוף. <span class="u">לא עליכם</span>', benefits: ['טכנולוגיה שמסננת חול', 'ענקית — 2x2 מטר', 'מתקפלת לגודל של ספר'] },
+  'ice-roller':    { hook: 'ריטואל של 2 דקות', line: 'עור זוהר לפני היציאה', benefits: ['רולר קרח להצרת נקבוביות', 'גואה שה לניקוז לימפטי', 'מרגיש כמו ספא'] },
+  'pet-remover':   { hook: 'בעלי כלבים וחתולים', line: 'הספה נקייה. <span class="u">סוף סוף</span>', benefits: ['מסיר 100% מהשערות', 'בלי מדבקות ובלי חשמל', 'עובד על ספות, מיטות ורכב'] },
+  'posture':       { hook: 'יושבים מול מחשב?', line: 'הגב שלכם צועק. תקשיבו לו', benefits: ['רוטט כשמתכופפים', 'מיישר יציבה תוך שבועות', 'בלתי נראה מתחת לחולצה'] },
+  'blender':       { hook: 'שייק ב-30 שניות', line: 'בריאות שנוסעת איתכם', benefits: ['נטען USB-C — בלי חוטים', '6 להבים, קרח כמו כלום', 'כוס 450 מ"ל מובנית'] },
+  'airfryer-liners': { hook: 'יש לכם אייר פרייר?', line: 'נגמר הקרצוף. <span class="u">לתמיד</span>', benefits: ['סיליקון רב-פעמי', 'מתאים לכל הדגמים', 'שטיפה אחת — כמו חדש'] },
+  'anti-theft-bag':{ hook: 'מטיילים בחו"ל?', line: 'הכיס היחיד שגנבים לא פותחים', benefits: ['רוכסנים נסתרים', 'בד חסין חיתוך', 'טעינת USB מובנית'] }
+};
+
+const params = new URLSearchParams(location.search);
+const p = PRODUCTS.find(x => x.id === params.get('product')) || PRODUCTS[0];
+const scene = parseInt(params.get('scene') || '1', 10);
+const copy = AD_COPY[p.id];
+const nis = n => '₪' + Number(n).toLocaleString('he-IL');
+const save = Math.round((1 - p.price / p.oldPrice) * 100);
+
+const icon = size => `<svg class="icon-big" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[p.icon]}</svg>`;
+const chk = `<span class="chk"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>`;
+const star = `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+const brand = `<div class="brand-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> TrendIL</div>`;
+const site = `<div class="site">TrendIL.co.il</div>`;
+const bg = `background:linear-gradient(160deg, ${p.grad[0]}, ${p.grad[1]})`;
+const bgDark = `background:linear-gradient(165deg, #331020 0%, ${p.grad[1]} 130%)`;
+
+const scenes = {
+  /* 1 — хук (pattern interrupt) */
+  1: `<div class="scene noise" style="${bg}">${brand}
+        <div><span class="hook-label">${copy.hook}</span>
+        <h1>${copy.line}</h1></div>${site}</div>`,
+  /* 2 — продукт */
+  2: `<div class="scene noise" style="${bg}">${brand}
+        <div>${icon(560)}<div class="pname">${p.name}</div></div>${site}</div>`,
+  /* 3 — выгоды */
+  3: `<div class="scene noise" style="${bgDark}">${brand}
+        <div style="width:100%">${icon(280)}
+          <div class="benefits">${copy.benefits.map(b => `<div class="benefit">${chk}<span>${b}</span></div>`).join('')}</div>
+        </div>${site}</div>`,
+  /* 4 — соцдоказательство */
+  4: `<div class="scene noise" style="${bg}">${brand}
+        <div>
+          <div class="stars-row">${star}${star}${star}${star}${star}</div>
+          <div class="rating-big">${p.rating.toFixed(1)}</div>
+          <div class="rating-sub">${p.reviews.toLocaleString('he-IL')} ביקורות מאומתות</div>
+          <div class="proof-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> +48,000 קונים בישראל</div>
+        </div>${site}</div>`,
+  /* 5 — цена + CTA + срочность */
+  5: `<div class="scene noise" style="${bgDark}">${brand}
+        <div>
+          <div class="price-was">${nis(p.oldPrice)}</div>
+          <div class="price-now">${nis(p.price)}</div>
+          <span class="save-chip">חוסכים ${save}%</span>
+          <div class="cta-btn">הזמינו עכשיו ←</div>
+          <div class="urgency">נשארו ${p.stock} במלאי בלבד</div>
+          <div class="free-ship">משלוח חינם מעל ₪199 · החזר תוך 30 יום</div>
+        </div>${site}</div>`
+};
+document.body.innerHTML = scenes[scene] || scenes[1];
+</script>
+</body>
+</html>
