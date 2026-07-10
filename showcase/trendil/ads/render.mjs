@@ -76,8 +76,9 @@ for (const id of wanted) {
   const filter = pre.join(';') + chain;
 
   const outFile = path.join(OUT, `${id}.mp4`);
+  // Каждый PNG подаётся одним кадром: zoompan размножает его ровно в D кадров сцены.
   const args = [
-    '-y', ...stills.flatMap((f) => ['-loop', '1', '-t', String(SCENE_SEC + 1), '-i', f]),
+    '-y', ...stills.flatMap((f) => ['-i', f]),
     '-filter_complex', filter, '-map', '[vout]',
     '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outFile,
