@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שר הבשר — קצביית בוטיק | בשר טרי, כשר למהדרין</title>
+<meta name="description" content="שר הבשר — קצביית בוטיק עם בשר טרי מדי בוקר: אנטריקוט מיושן, פילה, טלה, עוף ומעדני הבית. כשר למהדרין, משלוחים עד הבית. הזמינו בוואטסאפ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ===== שר הבשר — red / white / black ===== */
+:root {
+  --red: #C1121F;
+  --red-deep: #8E0E17;
+  --red-bright: #E5383B;
+  --black: #0D0B0A;
+  --char: #1A1715;
+  --smoke: #262220;
+  --white: #FFFFFF;
+  --bone: #FAF6F2;
+  --line-dark: #3A3330;
+  --line-light: #E9DFD6;
+  --ink: #1C1614;
+  --ink-soft: #6B5D55;
+  --gold: #D9A441;
+
+  --display: 'Frank Ruhl Libre', 'Times New Roman', serif;
+  --body: 'Heebo', 'Segoe UI', sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s16: 64px; --s24: 96px;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); font-size: 16px; line-height: 1.65; color: var(--white); background: var(--black); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; border-radius: var(--r-sm); }
+.skip-link { position: absolute; inset-inline-start: -9999px; top: 0; background: var(--red); color: #fff; padding: 12px 18px; z-index: 300; font-weight: 700; text-decoration: none; }
+.skip-link:focus { inset-inline-start: 0; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 var(--s6); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 1.15; }
+h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 14px;
+  color: var(--red-bright); font-weight: 600; font-size: .9375rem;
+  letter-spacing: .14em;
+}
+.kicker::before, .kicker::after { content: ""; height: 1px; width: 44px; background: var(--red); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 34px; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .18s, border-color .18s, color .18s;
+}
+.btn:active { transform: scale(.97); }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 10px 30px rgba(193, 18, 31, .35); }
+.btn-red:hover { background: var(--red-bright); transform: translateY(-2px); box-shadow: 0 14px 38px rgba(193, 18, 31, .45); }
+.btn-ghost { border-color: rgba(255,255,255,.4); color: #fff; }
+.btn-ghost:hover { border-color: #fff; transform: translateY(-2px); }
+.btn-whatsapp { background: #1FAF57; color: #fff; box-shadow: 0 10px 30px rgba(31, 175, 87, .3); }
+.btn-whatsapp:hover { background: #23C462; transform: translateY(-2px); }
+
+/* ===== Top bar + nav ===== */
+.topbar {
+  background: var(--red); color: #fff; font-size: .875rem; font-weight: 600;
+  display: flex; justify-content: center; gap: var(--s8); padding: 8px var(--s4); text-align: center; flex-wrap: wrap;
+}
+.topbar span { display: inline-flex; align-items: center; gap: 8px; }
+.hdr { position: sticky; top: 0; z-index: 100; background: rgba(13, 11, 10, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-dark); }
+.hdr-in { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: var(--s4); }
+.logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo .mark {
+  width: 48px; height: 48px; border-radius: 50%; flex: none;
+  background: var(--red); display: grid; place-items: center; color: #fff;
+  box-shadow: 0 6px 18px rgba(193, 18, 31, .4);
+}
+.logo .name { font-family: var(--display); font-weight: 900; font-size: 1.6rem; line-height: 1; }
+.logo .tag { display: block; font-family: var(--body); font-weight: 400; font-size: .6875rem; letter-spacing: .3em; color: var(--red-bright); margin-top: 4px; }
+.nav-links { display: flex; gap: var(--s1); list-style: none; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .9375rem; color: #CDC3BC; transition: color .16s, background-color .16s; }
+.nav-links a:hover { color: #fff; background: var(--smoke); }
+@media (max-width: 880px) { .nav-links, .hdr .btn-red { display: none; } }
+
+/* ===== Hero ===== */
+.hero { position: relative; overflow: hidden; padding: var(--s24) 0; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(760px 460px at 50% -10%, rgba(193, 18, 31, .28), transparent 65%),
+    radial-gradient(560px 380px at 8% 100%, rgba(193, 18, 31, .1), transparent 60%),
+    radial-gradient(620px 420px at 95% 88%, rgba(217, 164, 65, .07), transparent 60%);
+}
+.hero-in { position: relative; max-width: 800px; margin: 0 auto; }
+.hero h1 { margin: var(--s6) 0 var(--s4); }
+.hero h1 .red { color: var(--red-bright); }
+.hero .sub { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #CDC3BC; font-weight: 300; max-width: 34rem; margin: 0 auto; }
+.hero .sub b { color: #fff; font-weight: 600; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: center; margin-top: var(--s12); }
+.hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s12); }
+.hero-badges span {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line-dark); background: rgba(38, 34, 32, .6);
+  border-radius: 999px; padding: 10px 22px; font-size: .875rem; font-weight: 500; color: #E8DFD8;
+}
+.hero-badges svg { color: var(--red-bright); flex: none; }
+
+/* ===== Trust strip ===== */
+.strip { border-block: 1px solid var(--line-dark); background: var(--char); }
+.strip-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s6); padding: var(--s12) 0; }
+@media (max-width: 880px) { .strip-in { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .strip-in { grid-template-columns: 1fr; } }
+.strip .item { display: flex; gap: 16px; align-items: flex-start; }
+.strip .ic { width: 52px; height: 52px; flex: none; border-radius: 50%; border: 1px solid var(--line-dark); background: var(--black); color: var(--red-bright); display: grid; place-items: center; }
+.strip b { display: block; font-size: 1rem; color: #fff; }
+.strip span.d { font-size: .84rem; color: #A79A91; }
+
+/* ===== Menu (prices) ===== */
+.menu { background: var(--bone); color: var(--ink); padding: var(--s24) 0; }
+.menu .kicker { color: var(--red); }
+.menu .kicker::before, .menu .kicker::after { background: var(--red); }
+.menu-head { text-align: center; max-width: 620px; margin: 0 auto var(--s16); }
+.menu-head h2 { color: var(--ink); margin-top: var(--s4); }
+.menu-head p { color: var(--ink-soft); margin-top: var(--s3); }
+.menu-note { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s4); font-size: .875rem; font-weight: 600; color: var(--red); background: rgba(193, 18, 31, .07); border: 1px solid rgba(193, 18, 31, .18); border-radius: 999px; padding: 8px 20px; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); }
+@media (max-width: 880px) { .menu-grid { grid-template-columns: 1fr; } }
+.menu-cat {
+  background: var(--white); border: 1px solid var(--line-light); border-radius: var(--r-lg);
+  padding: var(--s8) var(--s8) var(--s6); box-shadow: 0 10px 34px rgba(28, 22, 20, .07);
+}
+.menu-cat .cat-head { display: flex; align-items: center; gap: 14px; padding-bottom: var(--s4); border-bottom: 2px solid var(--red); margin-bottom: var(--s4); }
+.menu-cat .cat-head .ic { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; }
+.menu-cat h3 { font-size: 1.6rem; color: var(--ink); }
+.menu-cat .cat-sub { font-size: .8125rem; color: var(--ink-soft); }
+.dish { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px dashed var(--line-light); }
+.dish:last-child { border-bottom: none; }
+.dish .nm { font-weight: 600; font-size: 1.05rem; min-width: 0; }
+.dish .nm small { display: block; font-weight: 400; font-size: .8125rem; color: var(--ink-soft); white-space: normal; }
+.dish .lead { flex: 1; border-bottom: 2px dotted #D8CCC2; transform: translateY(-4px); min-width: 24px; }
+.dish .pr { font-weight: 700; font-size: 1.15rem; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dish .pr small { font-weight: 500; font-size: .75rem; color: var(--ink-soft); }
+.chef { display: inline-flex; align-items: center; gap: 5px; background: var(--gold); color: #4A3305; font-size: .6875rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; vertical-align: 2px; margin-inline-start: 8px; }
+.chef svg { width: 11px; height: 11px; }
+.menu-cta { text-align: center; margin-top: var(--s12); }
+
+/* ===== About ===== */
+.about { padding: var(--s24) 0; position: relative; overflow: hidden; }
+.about::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 480px at 88% 20%, rgba(193, 18, 31, .12), transparent 60%); pointer-events: none; }
+.about-in { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--s16); align-items: center; }
+@media (max-width: 880px) { .about-in { grid-template-columns: 1fr; } }
+.about h2 { margin: var(--s4) 0 var(--s6); }
+.about p { color: #CDC3BC; margin-bottom: var(--s4); font-weight: 300; }
+.about p b { color: #fff; font-weight: 600; }
+.age-card {
+  border: 1px solid var(--line-dark); border-radius: var(--r-lg); overflow: hidden;
+  background: linear-gradient(165deg, var(--smoke), var(--black));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.age-card .art { position: relative; aspect-ratio: 4/3; display: grid; place-items: center; background: radial-gradient(420px 300px at 50% 42%, rgba(193, 18, 31, .32), transparent 68%); }
+.age-card .art svg { width: 190px; height: 190px; color: var(--red-bright); filter: drop-shadow(0 18px 44px rgba(193, 18, 31, .45)); }
+.age-card .cap { padding: var(--s6); border-top: 1px solid var(--line-dark); display: flex; gap: var(--s6); }
+.age-card .cap div { flex: 1; text-align: center; }
+.age-card .cap b { display: block; font-family: var(--display); font-size: 1.9rem; color: var(--red-bright); font-variant-numeric: tabular-nums; }
+.age-card .cap span { font-size: .8125rem; color: #A79A91; }
+
+/* ===== Reviews ===== */
+.reviews { background: var(--char); border-block: 1px solid var(--line-dark); padding: var(--s24) 0; }
+.reviews .head { text-align: center; margin-bottom: var(--s16); }
+.reviews .head h2 { margin-top: var(--s4); }
+.rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
+@media (max-width: 880px) { .rv-grid { grid-template-columns: 1fr; } }
+.rv { background: var(--black); border: 1px solid var(--line-dark); border-radius: var(--r-lg); padding: var(--s8) var(--s6); display: flex; flex-direction: column; gap: var(--s4); }
+.rv .stars { display: flex; gap: 4px; color: var(--gold); }
+.rv p { color: #E8DFD8; font-weight: 300; font-size: .95rem; }
+.rv .who { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+.rv .av { width: 42px; height: 42px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+.rv .who b { display: block; font-size: .9rem; }
+.rv .who span { font-size: .78rem; color: #A79A91; }
+
+/* ===== Visit / contact ===== */
+.visit { padding: var(--s24) 0; }
+.visit-in { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s16); align-items: start; }
+@media (max-width: 880px) { .visit-in { grid-template-columns: 1fr; } }
+.visit h2 { margin: var(--s4) 0 var(--s6); }
+.info-row { display: flex; gap: 16px; align-items: flex-start; padding: var(--s4) 0; border-bottom: 1px solid var(--line-dark); }
+.info-row:last-of-type { border-bottom: none; }
+.info-row .ic { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--smoke); border: 1px solid var(--line-dark); color: var(--red-bright); display: grid; place-items: center; }
+.info-row b { display: block; color: #fff; }
+.info-row span, .info-row a { color: #CDC3BC; font-weight: 300; text-decoration: none; }
+.info-row a:hover { color: #fff; }
+.hours { background: var(--char); border: 1px solid var(--line-dark); border-radius: var(--r-lg); padding: var(--s8); }
+.hours h3 { font-size: 1.4rem; display: flex; align-items: center; gap: 12px; padding-bottom: var(--s4); border-bottom: 2px solid var(--red); margin-bottom: var(--s2); }
+.hours h3 svg { color: var(--red-bright); }
+.hrow { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px dashed var(--line-dark); font-size: .95rem; }
+.hrow:last-child { border-bottom: none; }
+.hrow .d { color: #E8DFD8; font-weight: 500; }
+.hrow .t { color: #CDC3BC; font-variant-numeric: tabular-nums; font-weight: 300; }
+.hrow .t.closed { color: var(--red-bright); font-weight: 600; }
+.visit .btn-whatsapp { width: 100%; margin-top: var(--s6); }
+
+/* ===== Footer ===== */
+footer { border-top: 1px solid var(--line-dark); padding: var(--s12) 0; background: var(--black); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--s6); align-items: center; justify-content: space-between; }
+.foot .fl { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 900; font-size: 1.2rem; }
+.foot .fl svg { color: var(--red-bright); }
+.foot p { font-size: .8125rem; color: #A79A91; }
+
+/* Floating WhatsApp */
+.wa-float {
+  position: fixed; bottom: var(--s6); inset-inline-end: var(--s6); z-index: 120;
+  width: 62px; height: 62px; border-radius: 50%; background: #1FAF57; color: #fff;
+  display: grid; place-items: center; box-shadow: 0 14px 36px rgba(31, 175, 87, .45);
+  transition: transform .18s var(--ease);
+}
+.wa-float:hover { transform: translateY(-3px) scale(1.05); }
+
+html.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+html.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html.js .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">דלגו לתוכן הראשי</a>
+
+<div class="topbar">
+  <span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    פתוח היום עד 20:00
+  </span>
+  <span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <a href="tel:039000000" style="color:#fff;text-decoration:none">03-900-0000</a>
+  </span>
+  <span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    משלוחים חינם מעל ₪350
+  </span>
+</div>
+
+<header class="hdr">
+  <div class="container hdr-in">
+    <a class="logo" href="#" aria-label="שר הבשר — דף הבית">
+      <span class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3 6.5 14.5"/><path d="m5 12 7 7"/><path d="M18 3c1.5 1.5 1.5 4-.5 6L14 12.5 11.5 10 15 6.5c2-2 4.5-2 3-3.5z" fill="currentColor" stroke="none" opacity=".35"/><path d="M18 3c2 2 2 4-.5 6.5L14 13"/><path d="M7 14l-3.5 3.5a2.1 2.1 0 0 0 3 3L10 17"/></svg>
+      </span>
+      <span>
+        <span class="name">שר הבשר</span>
+        <span class="tag">קצביית בוטיק</span>
+      </span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <ul class="nav-links">
+        <li><a href="#menu">תפריט ומחירים</a></li>
+        <li><a href="#about">היישון שלנו</a></li>
+        <li><a href="#reviews">לקוחות</a></li>
+        <li><a href="#visit">שעות ומיקום</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-red" href="#menu">לתפריט המחירים</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-in">
+      <span class="kicker">מסורת של שלושה דורות</span>
+      <h1>הבשר הכי טוב בעיר.<br><span class="red">נקודה.</span></h1>
+      <p class="sub">קצביית בוטיק עם בשר טרי שמגיע <b>כל בוקר</b> מהמשקים הטובים בארץ. חיתוך במקום, יישון יבש בהשגחה — ו<b>מחירים הוגנים</b> בלי הפתעות.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v4H3z"/><path d="M5 7v13h14V7"/><path d="M9 11h6"/></svg>
+          תפריט ומחירים
+        </a>
+        <a class="btn btn-ghost" href="https://wa.me/972500000000" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07a8.18 8.18 0 0 1-2.4-1.49 9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.83-1.32l-.35-.2-3.59.94.96-3.5-.23-.36a9.44 9.44 0 0 1-1.46-5.04c0-5.24 4.28-9.5 9.52-9.5a9.47 9.47 0 0 1 9.5 9.51c0 5.24-4.27 9.5-9.51 9.5zm8.1-17.6A11.4 11.4 0 0 0 12.04 .5C5.72.5.58 5.63.58 11.95c0 2.02.53 3.98 1.53 5.72L.5 23.5l5.97-1.56a11.44 11.44 0 0 0 5.57 1.42c6.32 0 11.46-5.13 11.46-11.45 0-3.06-1.19-5.94-3.35-8.1z"/></svg>
+          הזמנה בוואטסאפ
+        </a>
+      </div>
+      <div class="hero-badges">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          כשר למהדרין
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M8 6l4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
+          טרי מדי בוקר
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.56 3.69a9 9 0 0 0-2.92 1.95"/><path d="M3.69 8.56A9 9 0 0 0 3 12"/><path d="M3.69 15.44a9 9 0 0 0 1.95 2.92"/><path d="M8.56 20.31A9 9 0 0 0 12 21"/><path d="M15.44 20.31a9 9 0 0 0 2.92-1.95"/><path d="M20.31 15.44A9 9 0 0 0 21 12"/><path d="M20.31 8.56a9 9 0 0 0-1.95-2.92"/><path d="M15.44 3.69A9 9 0 0 0 12 3"/><circle cx="12" cy="12" r="2"/></svg>
+          יישון יבש 28+ יום
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          משלוח עד הבית
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="strip" aria-label="למה שר הבשר">
+    <div class="container strip-in">
+      <div class="item reveal">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><b>השגחה צמודה</b><span class="d">כשר למהדרין, תעודה בחנות</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3 6.5 14.5"/><path d="m5 12 7 7"/><path d="M18 3c2 2 2 4-.5 6.5L14 13"/><path d="M7 14l-3.5 3.5a2.1 2.1 0 0 0 3 3L10 17"/></svg></span>
+        <div><b>חיתוך במקום</b><span class="d">איך שאתם אוהבים, מול העיניים</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+        <div><b>יישון יבש</b><span class="d">חדר יישון ייעודי, 28-45 יום</span></div>
+      </div>
+      <div class="item reveal">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <div><b>משלוח קירור</b><span class="d">עד הבית, באותו יום</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu / Prices -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-head">
+        <span class="kicker">התפריט שלנו</span>
+        <h2>מחירון הבשרים</h2>
+        <p>המחירים לק"ג, מתעדכנים מדי שבוע לפי השוק. חיתוך, טחינה ותיבול — בלי תוספת מחיר.</p>
+        <span class="menu-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          מומלץ השף = הנבחרות של שלמה
+        </span>
+      </div>
+
+      <div class="menu-grid">
+        <!-- בקר -->
+        <div class="menu-cat reveal">
+          <div class="cat-head">
+            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9.5c-2.5 0-4-1.5-4.5-3.5.83-.33 1.5-1 2-2 .5 1 1.5 1.5 2.5 1.5"/><path d="M15.5 9.5c2.5 0 4-1.5 4.5-3.5-.83-.33-1.5-1-2-2-.5 1-1.5 1.5-2.5 1.5"/><path d="M7 8c0-2 2.2-4 5-4s5 2 5 4c0 1-.3 1.9-.8 2.7.5.8.8 1.9.8 3.3 0 3.5-2.2 6-5 6s-5-2.5-5-6c0-1.4.3-2.5.8-3.3A4.8 4.8 0 0 1 7 8z"/><circle cx="10" cy="13" r=".5" fill="currentColor"/><circle cx="14" cy="13" r=".5" fill="currentColor"/><path d="M10.5 17h3"/></svg></span>
+            <div><h3>בקר</h3><span class="cat-sub">טרי ומיושן · חיתוך לפי בקשה</span></div>
+          </div>
+          <div class="dish"><span class="nm">אנטריקוט מיושן<span class="chef"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>מומלץ השף</span><small>יישון יבש 28 יום, שיש מושלם</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪189 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">פילה בקר<small>הנתח הרך ביותר, למנות פרימיום</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪229 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">סינטה<small>סטייק קלאסי, שכבת שומן עדינה</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪159 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">אסאדו עם עצם<small>למנגל ולתנור, נימוח אחרי בישול ארוך</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪95 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">צלי כתף<small>לצלי שבת ולתבשילים</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪89 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">בשר טחון טרי<small>נטחן במקום, אחוז שומן לבחירה</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪64 <small>/ ק"ג</small></span></div>
+        </div>
+
+        <!-- עוף -->
+        <div class="menu-cat reveal">
+          <div class="cat-head">
+            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span>
+            <div><h3>עוף ופרגיות</h3><span class="cat-sub">משחיטה יומית · בלי הזרקות</span></div>
+          </div>
+          <div class="dish"><span class="nm">חזה עוף<small>פרוס או שלם, נקי מעור</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪46 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">פרגית<span class="chef"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>מומלץ השף</span><small>עסיסית למנגל, גם בתיבול הבית</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪56 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">שוקיים עוף<small>לתנור ולגריל</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪33 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">כנפיים<small>למרינדה ולמנגל</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪26 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">עוף שלם<small>חלוקה לרבעים חינם</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪29 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">שניצל פרוס<small>פרוס דק, מוכן לציפוי</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪49 <small>/ ק"ג</small></span></div>
+        </div>
+
+        <!-- כבש -->
+        <div class="menu-cat reveal">
+          <div class="cat-head">
+            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3.5 0-6 2-6 5.5 0 1 .2 1.9.6 2.7C5 14 4.5 15.2 4.5 16.5 4.5 19 6.5 21 9 21c1.2 0 2.3-.5 3-1.2.7.7 1.8 1.2 3 1.2 2.5 0 4.5-2 4.5-4.5 0-1.3-.5-2.5-2.1-3.3.4-.8.6-1.7.6-2.7C18 7 15.5 5 12 5z"/><path d="M9 5.5C8.5 4 7.5 3 6 3c.2 1.5 1 2.5 2 3"/><path d="M15 5.5C15.5 4 16.5 3 18 3c-.2 1.5-1 2.5-2 3"/><circle cx="10.5" cy="12" r=".5" fill="currentColor"/><circle cx="13.5" cy="12" r=".5" fill="currentColor"/></svg></span>
+            <div><h3>כבש וטלה</h3><span class="cat-sub">טלה ישראלי רך · לחגיגות ולשבת</span></div>
+          </div>
+          <div class="dish"><span class="nm">צלעות טלה<span class="chef"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>מומלץ השף</span><small>French cut, מוכנות למנגל</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪179 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">כתף כבש<small>לצלי בתנור עם שום ורוזמרין</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪119 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">שוק טלה שלמה<small>מרשימה באירוח, נימוחה</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪129 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">קבב כבש הבית<small>מתובל במקום, פטרוזיליה ובצל</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪74 <small>/ ק"ג</small></span></div>
+        </div>
+
+        <!-- מעדני הבית -->
+        <div class="menu-cat reveal">
+          <div class="cat-head">
+            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+            <div><h3>מעדני הבית</h3><span class="cat-sub">מוכן לאש · המתכונים של סבא</span></div>
+          </div>
+          <div class="dish"><span class="nm">המבורגר הבית 220 גר'<span class="chef"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>מומלץ השף</span><small>100% בקר, קצוץ גס</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪69 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">נקניקיות מרגז<small>חריפות בדיוק כמו שצריך</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪79 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">שיפודי פרגית מוכנים<small>במרינדת הבית, מוכנים למנגל</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪64 <small>/ ק"ג</small></span></div>
+          <div class="dish"><span class="nm">צ'וריסוס מעושן<small>עישון ביתי איטי</small></span><span class="lead" aria-hidden="true"></span><span class="pr">₪89 <small>/ ק"ג</small></span></div>
+        </div>
+      </div>
+
+      <div class="menu-cta">
+        <a class="btn btn-red" href="https://wa.me/972500000000?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          להזמנה בוואטסאפ — עונים תוך דקות
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / aging -->
+  <section class="about" id="about">
+    <div class="container about-in">
+      <div>
+        <span class="kicker">הסוד שלנו</span>
+        <h2>יישון יבש.<br>סבלנות של 28 יום.</h2>
+        <p>בחדר היישון שלנו, בטמפרטורה ולחות מבוקרות, האנטריקוט והסינטה מקבלים את הזמן שמגיע להם. האנזימים הטבעיים מפרקים את הרקמות לאט —  והתוצאה היא נתח <b>רך יותר, עמוק יותר, עם טעם אגוזי</b> שאי אפשר לזייף.</p>
+        <p>כל נתח נבחר ביד על ידי <b>שלמה, הקצב הראשי</b> — דור שלישי למשפחת קצבים. מה שלא עומד בסטנדרט שלו, לא נכנס לוויטרינה. פשוט.</p>
+        <p><b>טיפ מהשף:</b> ספרו לנו מה אתם מכינים — נחתוך, נתבל ונארוז בדיוק בשביל זה. זה חלק מהשירות, בלי תוספת מחיר.</p>
+      </div>
+      <div class="age-card reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5c3 0 5 2.2 5 5 0 4.5-4.5 10-9.5 10-3.5 0-6.5-2.5-6.5-6 0-2 1-3.6 2.5-4.5C5.5 8 6.5 6.5 8.5 5.5c1.5-.8 2.8-1 4-1h3z"/><path d="M9.5 9.5c1.2-.5 2.5-.4 3.5.3 1.2.8 1.8 2.2 1.4 3.7-.4 1.6-1.9 2.8-3.6 2.6-1.5-.2-2.7-1.4-2.8-3"/><circle cx="12.2" cy="12.6" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="cap">
+          <div><b>28-45</b><span>ימי יישון</span></div>
+          <div><b>2°C</b><span>טמפרטורה קבועה</span></div>
+          <div><b>75%</b><span>לחות מבוקרת</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="head">
+        <span class="kicker">לקוחות מספרים</span>
+        <h2>למה חוזרים אלינו כל שבוע</h2>
+      </div>
+      <div class="rv-grid">
+        <div class="rv reveal">
+          <div class="stars" aria-label="דירוג 5 מתוך 5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p>"האנטריקוט המיושן זה משהו אחר. עשיתי על האש לאורחים — שאלו איזה מסעדה הזמנתי. עכשיו קונה רק אצל שלמה."</p>
+          <div class="who"><span class="av" aria-hidden="true">א</span><div><b>אבי מזרחי</b><span>לקוח קבוע, 6 שנים</span></div></div>
+        </div>
+        <div class="rv reveal">
+          <div class="stars" aria-label="דירוג 5 מתוך 5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p>"מזמינה בוואטסאפ בבוקר, בצהריים זה אצלי במקרר. הכל ארוז, מסודר, עם תאריכים. השירות ברמה של פעם."</p>
+          <div class="who"><span class="av" aria-hidden="true">ר</span><div><b>רונית שלו</b><span>משלוחים כל שבוע</span></div></div>
+        </div>
+        <div class="rv reveal">
+          <div class="stars" aria-label="דירוג 5 מתוך 5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p>"בתור אחד שמבשל ברצינות — הקבב והמרגז שלהם גונבים את ההצגה בכל שישי. והמחירים הוגנים בהרבה מהרשתות."</p>
+          <div class="who"><span class="av" aria-hidden="true">ד</span><div><b>דודו פרץ</b><span>חובב מנגל מושבע</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <div class="container visit-in">
+      <div>
+        <span class="kicker">בואו לבקר</span>
+        <h2>מחכים לכם בחנות</h2>
+        <div class="info-row">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><b>כתובת</b><span>רחוב השוק 12, תל אביב (ליד שוק הכרמל)</span></div>
+        </div>
+        <div class="info-row">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div><b>טלפון</b><a href="tel:039000000">03-900-0000</a></div>
+        </div>
+        <div class="info-row">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+          <div><b>משלוחים</b><span>גוש דן — באותו יום · חינם מעל ₪350</span></div>
+        </div>
+        <a class="btn btn-whatsapp" href="https://wa.me/972500000000" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07a8.18 8.18 0 0 1-2.4-1.49 9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.83-1.32l-.35-.2-3.59.94.96-3.5-.23-.36a9.44 9.44 0 0 1-1.46-5.04c0-5.24 4.28-9.5 9.52-9.5a9.47 9.47 0 0 1 9.5 9.51c0 5.24-4.27 9.5-9.51 9.5zm8.1-17.6A11.4 11.4 0 0 0 12.04.5C5.72.5.58 5.63.58 11.95c0 2.02.53 3.98 1.53 5.72L.5 23.5l5.97-1.56a11.44 11.44 0 0 0 5.57 1.42c6.32 0 11.46-5.13 11.46-11.45 0-3.06-1.19-5.94-3.35-8.1z"/></svg>
+          שלחו הודעה — עונים תוך דקות
+        </a>
+      </div>
+      <div class="hours reveal">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          שעות פתיחה
+        </h3>
+        <div class="hrow"><span class="d">ראשון — רביעי</span><span class="t">7:00 — 20:00</span></div>
+        <div class="hrow"><span class="d">חמישי</span><span class="t">7:00 — 21:00</span></div>
+        <div class="hrow"><span class="d">שישי וערבי חג</span><span class="t">6:30 — 14:30</span></div>
+        <div class="hrow"><span class="d">שבת</span><span class="t closed">סגור</span></div>
+        <div class="hrow"><span class="d">מוצ"ש</span><span class="t">שעה אחרי צאת השבת — 22:00</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span class="fl">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 6.5 14.5"/><path d="m5 12 7 7"/><path d="M18 3c2 2 2 4-.5 6.5L14 13"/><path d="M7 14l-3.5 3.5a2.1 2.1 0 0 0 3 3L10 17"/></svg>
+      שר הבשר
+    </span>
+    <p>© 2026 שר הבשר · רחוב השוק 12, תל אביב · כשר למהדרין בהשגחת הרבנות</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972500000000" target="_blank" rel="noopener" aria-label="הזמנה בוואטסאפ">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07a8.18 8.18 0 0 1-2.4-1.49 9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.83-1.32l-.35-.2-3.59.94.96-3.5-.23-.36a9.44 9.44 0 0 1-1.46-5.04c0-5.24 4.28-9.5 9.52-9.5a9.47 9.47 0 0 1 9.5 9.51c0 5.24-4.27 9.5-9.51 9.5zm8.1-17.6A11.4 11.4 0 0 0 12.04.5C5.72.5.58 5.63.58 11.95c0 2.02.53 3.98 1.53 5.72L.5 23.5l5.97-1.56a11.44 11.44 0 0 0 5.57 1.42c6.32 0 11.46-5.13 11.46-11.45 0-3.06-1.19-5.94-3.35-8.1z"/></svg>
+</a>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var sibs = Array.prototype.filter.call(en.target.parentElement.children, function (c) { return c.classList.contains('reveal'); });
+      en.target.style.transitionDelay = Math.min(sibs.indexOf(en.target) * 70, 280) + 'ms';
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
