@@ -223,12 +223,38 @@ footer { border-top: 1px solid var(--line-dark); padding: var(--s12) 0; backgrou
 }
 .wa-float:hover { transform: translateY(-3px) scale(1.05); }
 
+/* ===== Entrance animation (page load) ===== */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(22px) scale(.92); }
+  65% { opacity: 1; transform: translateY(-4px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+html.js .enter { opacity: 0; animation: rise .7s var(--ease) forwards; animation-delay: var(--d, 0s); }
+html.js .hero h1 .red { display: inline-block; opacity: 0; animation: pop .8s var(--ease) forwards; animation-delay: .75s; }
+
+/* ===== Scroll reveal ===== */
 html.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 html.js .reveal.in { opacity: 1; transform: none; }
+
+/* Каталог: שורות המחירון נכנסות בגל אחרי הכרטיס */
+html.js .menu-cat .cat-head .ic { opacity: 0; transform: scale(.6); transition: opacity .45s var(--ease), transform .45s var(--ease); transition-delay: .15s; }
+html.js .menu-cat.in .cat-head .ic { opacity: 1; transform: none; }
+html.js .menu-cat .dish { opacity: 0; transform: translateX(22px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+html.js .menu-cat.in .dish { opacity: 1; transform: none; }
+html.js .menu-cat.in .dish:nth-child(2) { transition-delay: .10s; }
+html.js .menu-cat.in .dish:nth-child(3) { transition-delay: .17s; }
+html.js .menu-cat.in .dish:nth-child(4) { transition-delay: .24s; }
+html.js .menu-cat.in .dish:nth-child(5) { transition-delay: .31s; }
+html.js .menu-cat.in .dish:nth-child(6) { transition-delay: .38s; }
+html.js .menu-cat.in .dish:nth-child(7) { transition-delay: .45s; }
+html.js .menu-cat.in .dish:nth-child(8) { transition-delay: .52s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  html.js .reveal { opacity: 1; transform: none; }
+  html.js .reveal, html.js .menu-cat .dish, html.js .menu-cat .cat-head .ic { opacity: 1; transform: none; }
+  html.js .enter, html.js .hero h1 .red { opacity: 1; animation: none; }
 }
 </style>
 </head>
@@ -251,7 +277,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 </div>
 
 <header class="hdr">
-  <div class="container hdr-in">
+  <div class="container hdr-in enter" style="--d:0s">
     <a class="logo" href="#" aria-label="שר הבשר — דף הבית">
       <span class="mark" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3 6.5 14.5"/><path d="m5 12 7 7"/><path d="M18 3c1.5 1.5 1.5 4-.5 6L14 12.5 11.5 10 15 6.5c2-2 4.5-2 3-3.5z" fill="currentColor" stroke="none" opacity=".35"/><path d="M18 3c2 2 2 4-.5 6.5L14 13"/><path d="M7 14l-3.5 3.5a2.1 2.1 0 0 0 3 3L10 17"/></svg>
@@ -278,10 +304,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-in">
-      <span class="kicker">מסורת של שלושה דורות</span>
-      <h1>הבשר הכי טוב בעיר.<br><span class="red">נקודה.</span></h1>
-      <p class="sub">קצביית בוטיק עם בשר טרי שמגיע <b>כל בוקר</b> מהמשקים הטובים בארץ. חיתוך במקום, יישון יבש בהשגחה — ו<b>מחירים הוגנים</b> בלי הפתעות.</p>
-      <div class="hero-actions">
+      <span class="kicker enter" style="--d:.05s">מסורת של שלושה דורות</span>
+      <h1 class="enter" style="--d:.18s">הבשר הכי טוב בעיר.<br><span class="red">נקודה.</span></h1>
+      <p class="sub enter" style="--d:.42s">קצביית בוטיק עם בשר טרי שמגיע <b>כל בוקר</b> מהמשקים הטובים בארץ. חיתוך במקום, יישון יבש בהשגחה — ו<b>מחירים הוגנים</b> בלי הפתעות.</p>
+      <div class="hero-actions enter" style="--d:.58s">
         <a class="btn btn-red" href="#menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v4H3z"/><path d="M5 7v13h14V7"/><path d="M9 11h6"/></svg>
           תפריט ומחירים
@@ -291,7 +317,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
           הזמנה בוואטסאפ
         </a>
       </div>
-      <div class="hero-badges">
+      <div class="hero-badges enter" style="--d:.74s">
         <span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           כשר למהדרין
