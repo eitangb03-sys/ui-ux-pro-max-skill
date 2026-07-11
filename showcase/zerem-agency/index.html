@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זרם — דפי נחיתה וסוכני AI לעסקים | דיגיטל שעובד בשבילך</title>
+<meta name="description" content="זרם — בניית דפי נחיתה שממירים וסוכני AI שמנהלים לך את העסק: הזמנות, קבלות, חשבוניות, הוצאות ורווחים — הכל אוטומטי. מותאם לעסקים בישראל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ===== זרם — Modern Dark Cinema (ui-ux-pro-max) ===== */
+:root {
+  --violet: #8B5CF6;
+  --violet-deep: #6D28D9;
+  --cyan: #22D3EE;
+  --cyan-deep: #0891B2;
+  --bg: #07060E;
+  --bg-2: #0D0B1A;
+  --card: rgba(139, 92, 246, .06);
+  --glass: rgba(255, 255, 255, .05);
+  --line: rgba(167, 139, 250, .18);
+  --white: #FFFFFF;
+  --text: #EDEAF7;
+  --dim: #A79FC4;
+  --success: #34D399;
+
+  --font: 'Heebo', 'Segoe UI', sans-serif;
+  --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s16: 64px; --s24: 96px;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); font-size: 16px; line-height: 1.7; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: var(--r-sm); }
+.skip-link { position: absolute; inset-inline-start: -9999px; top: 0; background: var(--violet); color: #fff; padding: 12px 18px; z-index: 300; font-weight: 700; text-decoration: none; }
+.skip-link:focus { inset-inline-start: 0; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 var(--s6); }
+h1, h2, h3 { font-weight: 800; line-height: 1.18; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--glass); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 20px;
+  font-size: .875rem; font-weight: 600; color: #C4B5FD;
+}
+.kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,.5); } 50% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } }
+.grad { background: linear-gradient(110deg, var(--violet) 10%, var(--cyan) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 32px; border-radius: 999px; border: 1px solid transparent;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .18s, border-color .18s;
+}
+.btn:active { transform: scale(.97); }
+.btn-main { background: linear-gradient(120deg, var(--violet-deep), var(--violet)); color: #fff; box-shadow: 0 10px 34px rgba(139, 92, 246, .4); }
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(139, 92, 246, .55); }
+.btn-line { border-color: var(--line); color: var(--text); background: var(--glass); backdrop-filter: blur(8px); }
+.btn-line:hover { border-color: var(--violet); transform: translateY(-2px); }
+.btn-wa { background: #1FAF57; color: #fff; box-shadow: 0 10px 30px rgba(31, 175, 87, .35); }
+.btn-wa:hover { background: #23C462; transform: translateY(-2px); }
+
+/* ===== Nav ===== */
+.hdr { position: sticky; top: 0; z-index: 100; background: rgba(7, 6, 14, .8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.hdr-in { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: var(--s4); }
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 1.5rem; }
+.logo .mark {
+  width: 42px; height: 42px; border-radius: 12px; flex: none; position: relative;
+  background: linear-gradient(135deg, var(--violet), var(--cyan)); display: grid; place-items: center; color: #fff;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, .45);
+}
+.logo small { display: block; font-size: .625rem; font-weight: 500; letter-spacing: .28em; color: var(--dim); }
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .9375rem; color: var(--dim); transition: color .16s, background-color .16s; }
+.nav-links a:hover { color: #fff; background: var(--glass); }
+@media (max-width: 900px) { .nav-links, .hdr .btn-main { display: none; } }
+
+/* ===== Hero + 3D ===== */
+.hero { position: relative; min-height: 92dvh; display: grid; align-items: center; overflow: hidden; padding: var(--s16) 0; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(820px 520px at 78% 30%, rgba(139, 92, 246, .22), transparent 62%),
+    radial-gradient(640px 480px at 15% 85%, rgba(34, 211, 238, .1), transparent 60%);
+}
+#orb { position: absolute; top: 50%; inset-inline-start: 4%; transform: translateY(-50%); width: min(46vw, 680px); height: min(46vw, 680px); pointer-events: none; opacity: 0; transition: opacity 1.2s ease .2s; }
+html.orb-on #orb { opacity: 1; }
+@media (max-width: 900px) {
+  #orb { inset-inline-start: 50%; transform: translate(50%, -50%) ; top: 40%; width: 130vw; height: 130vw; opacity: .35 !important; }
+}
+.hero-in { position: relative; max-width: 620px; margin-inline-start: 0; }
+@media (max-width: 900px) { .hero-in { max-width: 100%; text-align: center; margin: 0 auto; } }
+.hero h1 { margin: var(--s6) 0 var(--s4); }
+.hero .sub { font-size: 1.15rem; color: var(--dim); font-weight: 300; max-width: 32rem; }
+.hero .sub b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) { .hero .sub { margin: 0 auto; } }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s8); }
+@media (max-width: 900px) { .hero-actions { justify-content: center; } }
+.hero-stats { display: flex; flex-wrap: wrap; gap: var(--s8); margin-top: var(--s12); }
+@media (max-width: 900px) { .hero-stats { justify-content: center; gap: var(--s6); } }
+.hstat b { display: block; font-size: 1.7rem; font-weight: 800; background: linear-gradient(110deg, #C4B5FD, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.hstat span { font-size: .8125rem; color: var(--dim); }
+
+/* ===== Sections ===== */
+.section { padding: var(--s24) 0; position: relative; }
+.sec-head { text-align: center; max-width: 640px; margin: 0 auto var(--s16); }
+.sec-head h2 { margin-top: var(--s4); }
+.sec-head p { color: var(--dim); margin-top: var(--s3); font-weight: 300; }
+
+/* Services */
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); perspective: 1200px; }
+@media (max-width: 900px) { .services { grid-template-columns: 1fr; } }
+.svc {
+  position: relative; border: 1px solid var(--line); border-radius: var(--r-xl);
+  background: linear-gradient(170deg, var(--card), rgba(255,255,255,.02));
+  padding: var(--s12) var(--s8); overflow: hidden;
+  transform-style: preserve-3d; will-change: transform;
+  transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+.svc:hover { border-color: rgba(139, 92, 246, .5); box-shadow: 0 30px 80px rgba(139, 92, 246, .18); }
+.svc::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 220px at 80% 0%, rgba(139, 92, 246, .16), transparent 60%); pointer-events: none; }
+.svc .ic {
+  width: 64px; height: 64px; border-radius: 18px; margin-bottom: var(--s6);
+  background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff;
+  display: grid; place-items: center; box-shadow: 0 12px 30px rgba(139, 92, 246, .4);
+  transform: translateZ(40px);
+}
+.svc h3 { font-size: 1.6rem; margin-bottom: var(--s3); transform: translateZ(30px); }
+.svc .d { color: var(--dim); font-weight: 300; margin-bottom: var(--s6); transform: translateZ(20px); }
+.svc ul { list-style: none; display: grid; gap: 12px; transform: translateZ(20px); }
+.svc li { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; color: var(--text); }
+.svc li svg { flex: none; color: var(--cyan); margin-top: 5px; }
+.svc .price-line { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; transform: translateZ(25px); }
+.svc .price-line b { font-size: 1.6rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.svc .price-line span { font-size: .875rem; color: var(--dim); }
+
+/* Automation strip */
+.auto-strip { border-block: 1px solid var(--line); background: var(--bg-2); }
+.auto-in { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s6); padding: var(--s12) 0; }
+@media (max-width: 900px) { .auto-in { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .auto-in { grid-template-columns: 1fr; } }
+.auto-item { text-align: center; }
+.auto-item .ic { width: 56px; height: 56px; margin: 0 auto var(--s3); border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--cyan); display: grid; place-items: center; }
+.auto-item b { display: block; font-size: .95rem; }
+.auto-item span { font-size: .8125rem; color: var(--dim); }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); counter-reset: st; }
+@media (max-width: 880px) { .steps { grid-template-columns: 1fr; } }
+.step { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--glass); padding: var(--s8) var(--s6); position: relative; }
+.step .n { counter-increment: st; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; margin-bottom: var(--s4); }
+.step .n::before { content: counter(st); }
+.step h3 { font-size: 1.2rem; margin-bottom: var(--s2); }
+.step p { color: var(--dim); font-size: .9375rem; font-weight: 300; }
+
+/* Numbers */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s6); }
+@media (max-width: 880px) { .nums { grid-template-columns: repeat(2, 1fr); } }
+.num { text-align: center; border: 1px solid var(--line); border-radius: var(--r-lg); background: linear-gradient(170deg, var(--card), transparent); padding: var(--s8) var(--s4); }
+.num b { display: block; font-size: 2.2rem; font-weight: 800; background: linear-gradient(110deg, #C4B5FD, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.num span { font-size: .875rem; color: var(--dim); }
+
+/* Reviews */
+.rvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
+@media (max-width: 880px) { .rvs { grid-template-columns: 1fr; } }
+.rv { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--glass); padding: var(--s8) var(--s6); display: flex; flex-direction: column; gap: var(--s4); }
+.rv .stars { display: flex; gap: 4px; color: #FBBF24; }
+.rv p { color: var(--text); font-weight: 300; font-size: .95rem; }
+.rv .who { margin-top: auto; display: flex; gap: 12px; align-items: center; }
+.rv .av { width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.rv .who b { display: block; font-size: .9rem; }
+.rv .who span { font-size: .78rem; color: var(--dim); }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); align-items: stretch; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } }
+.plan { border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--glass); padding: var(--s8) var(--s6); display: flex; flex-direction: column; gap: var(--s6); position: relative; }
+.plan.hot { border: 2px solid var(--violet); background: linear-gradient(170deg, rgba(139, 92, 246, .12), rgba(34, 211, 238, .04)); box-shadow: 0 24px 70px rgba(139, 92, 246, .22); }
+.plan .tag { position: absolute; top: -15px; inset-inline-start: 50%; transform: translateX(50%); background: linear-gradient(120deg, var(--violet), var(--cyan)); color: #fff; font-size: .78rem; font-weight: 700; padding: 5px 18px; border-radius: 999px; white-space: nowrap; }
+.plan h3 { font-size: 1.3rem; }
+.plan .pd { font-size: .9rem; color: var(--dim); font-weight: 300; margin-top: 4px; }
+.plan .pr { font-size: 2.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.plan .pr small { font-size: .9rem; font-weight: 500; color: var(--dim); }
+.plan ul { list-style: none; display: grid; gap: 11px; }
+.plan li { display: flex; gap: 11px; font-size: .9rem; color: var(--text); }
+.plan li svg { flex: none; color: var(--success); margin-top: 5px; }
+.plan .btn { margin-top: auto; width: 100%; }
+
+/* Lead form */
+.lead { border: 1px solid var(--line); border-radius: var(--r-xl); background: linear-gradient(150deg, rgba(139, 92, 246, .14), rgba(34, 211, 238, .05)); padding: var(--s16) var(--s8); position: relative; overflow: hidden; }
+.lead::before { content: ""; position: absolute; inset: 0; background: radial-gradient(560px 300px at 85% 10%, rgba(139, 92, 246, .2), transparent 60%); pointer-events: none; }
+.lead-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s12); align-items: center; }
+@media (max-width: 900px) { .lead-in { grid-template-columns: 1fr; } }
+.lead h2 { margin-bottom: var(--s3); }
+.lead .ld { color: var(--dim); font-weight: 300; }
+.lead form { display: grid; gap: var(--s4); }
+.fld label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 6px; }
+.fld input, .fld select {
+  width: 100%; min-height: 52px; padding: 12px 18px; font: inherit; color: var(--text);
+  background: rgba(7, 6, 14, .6); border: 1px solid var(--line); border-radius: var(--r-md);
+  transition: border-color .16s, box-shadow .16s;
+}
+.fld select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%); background-position: calc(18px) 55%, calc(18px + 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.fld input:focus, .fld select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139, 92, 246, .25); }
+.fld .err { display: none; font-size: .8125rem; color: #F87171; font-weight: 600; margin-top: 5px; }
+.fld.bad input { border-color: #F87171; }
+.fld.bad .err { display: block; }
+.lead .note { font-size: .8125rem; color: var(--dim); display: flex; align-items: center; gap: 8px; }
+.lead .note svg { color: var(--success); flex: none; }
+
+/* FAQ */
+.faq { max-width: 720px; margin: 0 auto; display: grid; gap: var(--s3); }
+.faq details { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--glass); overflow: hidden; }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s4) var(--s6); font-weight: 700; cursor: pointer; min-height: 58px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: none; color: var(--dim); transition: transform .2s var(--ease); }
+.faq details[open] summary svg { transform: rotate(180deg); }
+.faq .a { padding: 0 var(--s6) var(--s6); color: var(--dim); font-weight: 300; font-size: .9375rem; }
+
+footer { border-top: 1px solid var(--line); padding: var(--s12) 0; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; justify-content: space-between; }
+.foot p { font-size: .8125rem; color: var(--dim); }
+
+.wa-float { position: fixed; bottom: var(--s6); inset-inline-end: var(--s6); z-index: 120; width: 60px; height: 60px; border-radius: 50%; background: #1FAF57; color: #fff; display: grid; place-items: center; box-shadow: 0 14px 36px rgba(31, 175, 87, .45); transition: transform .18s var(--ease); }
+.wa-float:hover { transform: translateY(-3px) scale(1.05); }
+
+/* Entrance + reveal */
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+html.js .enter { opacity: 0; animation: rise .75s var(--ease) forwards; animation-delay: var(--d, 0s); }
+html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+html.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html.js .reveal, html.js .enter { opacity: 1; transform: none; animation: none; }
+  #orb { opacity: .5; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">דלגו לתוכן הראשי</a>
+
+<header class="hdr">
+  <div class="container hdr-in enter" style="--d:0s">
+    <a class="logo" href="#" aria-label="זרם — דף הבית">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      <span>זרם<small>DIGITAL & AI</small></span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <ul class="nav-links">
+        <li><a href="#services">שירותים</a></li>
+        <li><a href="#how">איך זה עובד</a></li>
+        <li><a href="#pricing">חבילות</a></li>
+        <li><a href="#faq">שאלות</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-main" href="#lead">שיחת ייעוץ חינם</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero + 3D orb ===== -->
+  <section class="hero">
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="hero-in">
+        <span class="kicker enter" style="--d:.1s"><span class="dot" aria-hidden="true"></span> מקבלים לקוחות חדשים החודש</span>
+        <h1 class="enter" style="--d:.22s">אתרים שמוכרים.<br>סוכני AI <span class="grad">שעובדים בשבילך.</span></h1>
+        <p class="sub enter" style="--d:.45s">אני בונה לעסקים בישראל <b>דפי נחיתה שממירים</b> וסוכני AI שמנהלים את השוטף — הזמנות, קבלות, חשבוניות, הוצאות ורווחים — <b>הכל אוטומטי, 24/7</b>. אתם מתעסקים בעסק, המערכת מתעסקת בניירת.</p>
+        <div class="hero-actions enter" style="--d:.6s">
+          <a class="btn btn-main" href="#lead">
+            רוצה כזה לעסק שלי
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
+          <a class="btn btn-line" href="#services">מה אני מקבל?</a>
+        </div>
+        <div class="hero-stats enter" style="--d:.75s">
+          <div class="hstat"><b>40+</b><span>עסקים שכבר עובדים איתי</span></div>
+          <div class="hstat"><b>x3</b><span>יותר פניות בממוצע</span></div>
+          <div class="hstat"><b>24/7</b><span>הסוכן לא הולך לישון</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">מה אני בונה לך</span>
+        <h2>שני מנועים. עסק אחד <span class="grad">שרץ קדימה.</span></h2>
+        <p>אפשר לקחת אחד, אבל הקסם קורה כשהם עובדים ביחד: הדף מביא לקוחות — הסוכן סוגר ומנהל אותם.</p>
+      </div>
+      <div class="services">
+        <article class="svc reveal" data-tilt>
+          <span class="ic" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <h3>דפי נחיתה שממירים</h3>
+          <p class="d">לא "עוד אתר יפה" — דף שנבנה סביב מטרה אחת: להפוך גולשים ללקוחות משלמים.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>עיצוב פרימיום מותאם למותג שלך — בעברית, RTL מושלם</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>קופי שיווקי שמדבר ישראלית ומניע לפעולה</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>מהיר בטירוף ומותאם מובייל — כי 80% מהגולשים בנייד</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>חיבור לוואטסאפ, טפסים ומערכות סליקה</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>פשוט לתפעול — אתם מעדכנים תוכן בלי מתכנת</li>
+          </ul>
+          <div class="price-line"><span>החל מ־</span><b>₪1,900</b><span>· מסירה תוך ימים</span></div>
+        </article>
+        <article class="svc reveal" data-tilt>
+          <span class="ic" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </span>
+          <h3>סוכן AI אישי לעסק</h3>
+          <p class="d">עובד דיגיטלי שמכיר את העסק שלך ומטפל בשוטף — בזמן שאתה עסוק בלקוחות.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>קולט הזמנות ומאשר אותן ללקוח אוטומטית</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>מפיק קבלות וחשבוניות ושולח ללקוח בשנייה</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>עוקב אחרי הוצאות ורווחים — דוח ברור בכל בוקר</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>עונה ללקוחות בוואטסאפ — גם בשש בבוקר, גם בחצות</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>מתחבר למערכות שכבר יש לך — בלי להחליף כלום</li>
+          </ul>
+          <div class="price-line"><span>החל מ־</span><b>₪3,900</b><span>· מותאם אישית לעסק</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Automation strip ===== -->
+  <section class="auto-strip" aria-label="מה הסוכן עושה בשבילך">
+    <div class="container auto-in">
+      <div class="auto-item reveal">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+        <b>הזמנות</b><span>נקלטות ומאושרות לבד</span>
+      </div>
+      <div class="auto-item reveal">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v2"/><path d="M12 16v2"/></svg></span>
+        <b>קבלות</b><span>מופקות ונשלחות מיד</span>
+      </div>
+      <div class="auto-item reveal">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <b>חשבוניות</b><span>בלי לרדוף אחרי אף אחד</span>
+      </div>
+      <div class="auto-item reveal">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+        <b>הוצאות ורווחים</b><span>מעקב חי, בלי אקסלים</span>
+      </div>
+      <div class="auto-item reveal">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <b>דוח יומי</b><span>תמונת מצב כל בוקר</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How ===== -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">התהליך</span>
+        <h2>מרעיון לעסק שרץ — <span class="grad">בשלושה צעדים</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="n" aria-hidden="true"></span>
+          <h3>שיחת אפיון (חינם)</h3>
+          <p>20 דקות בזום או בטלפון: מבינים מה העסק צריך, איפה הולך לכם זמן לאיבוד ומה יביא הכי הרבה כסף.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n" aria-hidden="true"></span>
+          <h3>בנייה והתאמה</h3>
+          <p>אני בונה, אתם מאשרים. עדכונים שוטפים בוואטסאפ — בלי הפתעות ובלי ז'רגון טכני.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n" aria-hidden="true"></span>
+          <h3>השקה וליווי</h3>
+          <p>עולים לאוויר תוך ימים. חודש ליווי צמוד במתנה — כולל הדרכה פשוטה שכל אחד מבין.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Numbers ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="container nums">
+      <div class="num reveal"><b>40+</b><span>פרויקטים שהושקו</span></div>
+      <div class="num reveal"><b>12</b><span>ימים בממוצע להשקה</span></div>
+      <div class="num reveal"><b>x3</b><span>יותר לידים אחרי החלפת דף</span></div>
+      <div class="num reveal"><b>15+</b><span>שעות בשבוע שהסוכן חוסך</span></div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">לקוחות מספרים</span>
+        <h2>בעלי עסקים שכבר <span class="grad">ישנים טוב בלילה</span></h2>
+      </div>
+      <div class="rvs">
+        <div class="rv reveal">
+          <div class="stars" aria-label="דירוג 5 מתוך 5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p>"תוך שבועיים מהשיחה הראשונה היה לי דף חדש וסוכן שמוציא קבלות לבד. חסך לי בערך שעתיים כל ערב. הלוואי שהייתי עושה את זה לפני שנה."</p>
+          <div class="who"><span class="av" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)" aria-hidden="true">י</span><div><b>יוסי בן דוד</b><span>מסעדת שף, ראשון לציון</span></div></div>
+        </div>
+        <div class="rv reveal">
+          <div class="stars" aria-label="דירוג 5 מתוך 5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p>"הדף הישן שלי הביא 2-3 פניות בשבוע. החדש מביא את זה ביום. הקופי בעברית פשוט מדבר ללקוחות שלי, וזה נראה יוקרתי ברמות."</p>
+          <div class="who"><span class="av" style="background:linear-gradient(135deg,#0891B2,#22D3EE)" aria-hidden="true">מ</span><div><b>מיכל רוזן</b><span>קליניקת קוסמטיקה, רמת גן</span></div></div>
+        </div>
+        <div class="rv reveal">
+          <div class="stars" aria-label="דירוג 5 מתוך 5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p>"אני לא מבין כלום בטכנולוגיה — וזה בדיוק העניין: לא הייתי צריך. הכל הוסבר בעברית פשוטה, והסוכן שולח לי כל בוקר דוח רווחים לוואטסאפ."</p>
+          <div class="who"><span class="av" style="background:linear-gradient(135deg,#7C3AED,#22D3EE)" aria-hidden="true">א</span><div><b>אבי שטרן</b><span>מוסך ושירותי דרך, חולון</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">חבילות ומחירים</span>
+        <h2>שקוף. הוגן. <span class="grad">בלי אותיות קטנות.</span></h2>
+        <p>המחירים הם נקודת פתיחה — בשיחת האפיון נתאים חבילה מדויקת לעסק שלך.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <div><h3>דף נחיתה</h3><p class="pd">להביא יותר לקוחות מהפרסום</p></div>
+          <div class="pr">₪1,900 <small>החל מ־</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>עיצוב פרימיום בעברית</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>קופי שיווקי מלא</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>חיבור וואטסאפ וטפסים</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>מסירה תוך 7-12 ימים</li>
+          </ul>
+          <a class="btn btn-line" href="#lead">בואו נדבר</a>
+        </div>
+        <div class="plan hot reveal">
+          <span class="tag">הכי משתלם</span>
+          <div><h3>החבילה המלאה</h3><p class="pd">דף נחיתה + סוכן AI — העסק על אוטומט</p></div>
+          <div class="pr">₪4,900 <small>החל מ־</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>כל מה שבשתי החבילות</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>הדף והסוכן מדברים ביניהם</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>ליד נכנס → מטופל אוטומטית</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>3 חודשי ליווי במתנה</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>חיסכון של ₪900 לעומת בנפרד</li>
+          </ul>
+          <a class="btn btn-main" href="#lead">אני רוצה את זה</a>
+        </div>
+        <div class="plan reveal">
+          <div><h3>סוכן AI</h3><p class="pd">לחסוך שעות של ניירת כל שבוע</p></div>
+          <div class="pr">₪3,900 <small>החל מ־</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>אוטומציית הזמנות וקבלות</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>חשבוניות ומעקב הוצאות</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>דוח רווחים יומי לוואטסאפ</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>הדרכה מלאה בעברית</li>
+          </ul>
+          <a class="btn btn-line" href="#lead">בואו נדבר</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Lead ===== -->
+  <section class="section" id="lead" style="padding-top:0">
+    <div class="container">
+      <div class="lead reveal">
+        <div class="lead-in">
+          <div>
+            <span class="kicker"><span class="dot" aria-hidden="true"></span> נשארו 3 מקומות לחודש הקרוב</span>
+            <h2 style="margin-top:16px">בוא נבדוק מה זה <span class="grad">שווה לעסק שלך</span></h2>
+            <p class="ld">משאירים פרטים — וחוזרים אליכם בוואטסאפ תוך שעות עם רעיונות קונקרטיים לעסק שלכם. שיחת האפיון חינם, בלי התחייבות.</p>
+          </div>
+          <form id="leadForm" novalidate>
+            <div class="fld">
+              <label for="lf-name">שם מלא <span style="color:#F87171">*</span></label>
+              <input id="lf-name" autocomplete="name" required>
+              <p class="err" role="alert">איך קוראים לך?</p>
+            </div>
+            <div class="fld">
+              <label for="lf-phone">טלפון <span style="color:#F87171">*</span></label>
+              <input id="lf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
+              <p class="err" role="alert">צריך מספר תקין כדי לחזור אליך</p>
+            </div>
+            <div class="fld">
+              <label for="lf-int">מה מעניין אותך?</label>
+              <select id="lf-int">
+                <option>דף נחיתה לעסק</option>
+                <option>סוכן AI לעסק</option>
+                <option>החבילה המלאה</option>
+                <option>עוד לא בטוח — בואו נדבר</option>
+              </select>
+            </div>
+            <button class="btn btn-wa" type="submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07a8.18 8.18 0 0 1-2.4-1.49 9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.83-1.32l-.35-.2-3.59.94.96-3.5-.23-.36a9.44 9.44 0 0 1-1.46-5.04c0-5.24 4.28-9.5 9.52-9.5a9.47 9.47 0 0 1 9.5 9.51c0 5.24-4.27 9.5-9.51 9.5zm8.1-17.6A11.4 11.4 0 0 0 12.04.5C5.72.5.58 5.63.58 11.95c0 2.02.53 3.98 1.53 5.72L.5 23.5l5.97-1.56a11.44 11.44 0 0 0 5.57 1.42c6.32 0 11.46-5.13 11.46-11.45 0-3.06-1.19-5.94-3.35-8.1z"/></svg>
+              שלחו לי פרטים בוואטסאפ
+            </button>
+            <p class="note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              בלי ספאם. הפרטים לא עוברים לאף אחד.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal"><h2>שאלות שכולם שואלים</h2></div>
+      <div class="faq">
+        <details>
+          <summary>כמה זמן לוקח עד שהכל עובד? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">דף נחיתה — 7 עד 12 ימים מרגע אישור האפיון. סוכן AI — שבועיים עד שלושה, תלוי בכמות המערכות שמחברים. בחבילה המלאה הכל עולה יחד.</p>
+        </details>
+        <details>
+          <summary>אני לא טכנולוגי בכלל. אסתדר? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">בשביל זה אני פה. הכל נבנה כך שהתפעול היומיומי הוא ברמה של לשלוח הודעת וואטסאפ. מקבלים הדרכה מוקלטת בעברית + חודש ליווי צמוד במתנה.</p>
+        </details>
+        <details>
+          <summary>הסוכן יודע לעבוד עם חשבוניות ירוקות / iCount / חשבונית ירוקה? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">כן — הסוכן מתחבר למערכות הנפוצות בישראל (חשבונית ירוקה, iCount, Morning, ריווחית ועוד). אם יש לכם מערכת אחרת, נבדוק בשיחת האפיון.</p>
+        </details>
+        <details>
+          <summary>מה קורה אחרי ההשקה? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">לא נעלם לכם. חודש ליווי מלא כלול בכל חבילה (3 חודשים בחבילה המלאה), ואחריו אפשר חבילת תחזוקה חודשית קטנה או תמיכה לפי צורך.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <a class="logo" href="#" style="font-size:1.2rem" aria-label="זרם — דף הבית">
+      <span class="mark" style="width:34px;height:34px" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      זרם
+    </a>
+    <p>© 2026 זרם · דפי נחיתה וסוכני AI לעסקים · עשוי בישראל</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972500000000" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07a8.18 8.18 0 0 1-2.4-1.49 9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.83-1.32l-.35-.2-3.59.94.96-3.5-.23-.36a9.44 9.44 0 0 1-1.46-5.04c0-5.24 4.28-9.5 9.52-9.5a9.47 9.47 0 0 1 9.5 9.51c0 5.24-4.27 9.5-9.51 9.5zm8.1-17.6A11.4 11.4 0 0 0 12.04.5C5.72.5.58 5.63.58 11.95c0 2.02.53 3.98 1.53 5.72L.5 23.5l5.97-1.56a11.44 11.44 0 0 0 5.57 1.42c6.32 0 11.46-5.13 11.46-11.45 0-3.06-1.19-5.94-3.35-8.1z"/></svg>
+</a>
+
+<script>
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 3D particle orb (vanilla canvas, no dependencies) ===== */
+  var canvas = document.getElementById('orb');
+  var ctx = canvas.getContext('2d');
+  var N = 520, pts = [], links = [];
+  var GA = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2;
+    var r = Math.sqrt(1 - y * y);
+    var th = GA * i;
+    pts.push({ x: Math.cos(th) * r, y: y, z: Math.sin(th) * r });
+  }
+  // קווים בין נקודות קרובות (מחושב פעם אחת על תת-קבוצה)
+  for (var a = 0; a < 170; a++) {
+    for (var b = a + 1; b < 170; b++) {
+      var dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, dz = pts[a].z - pts[b].z;
+      if (dx * dx + dy * dy + dz * dz < 0.062) links.push([a, b]);
+    }
+  }
+  var W, H, R, DPR;
+  function size() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    R = Math.min(W, H) * 0.36;
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  var rot = 0, tiltT = 0.22, tilt = 0.22, speedT = 0.0038, speed = 0.0038;
+  document.addEventListener('pointermove', function (e) {
+    var nx = e.clientX / window.innerWidth - 0.5;
+    var ny = e.clientY / window.innerHeight - 0.5;
+    tiltT = 0.22 + ny * 0.5;
+    speedT = 0.0038 + nx * 0.004;
+  });
+
+  var FOV = 3.2;
+  function project(p, sinR, cosR, sinT, cosT) {
+    var x = p.x * cosR - p.z * sinR;
+    var z = p.x * sinR + p.z * cosR;
+    var y = p.y * cosT - z * sinT;
+    z = p.y * sinT + z * cosT;
+    var s = FOV / (FOV + z);
+    return { sx: W / 2 + x * R * s, sy: H / 2 + y * R * s, s: s, z: z };
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    tilt += (tiltT - tilt) * 0.05;
+    speed += (speedT - speed) * 0.05;
+    rot += speed;
+    var sinR = Math.sin(rot), cosR = Math.cos(rot);
+    var sinT = Math.sin(tilt), cosT = Math.cos(tilt);
+    var proj = new Array(N);
+    for (var i = 0; i < N; i++) proj[i] = project(pts[i], sinR, cosR, sinT, cosT);
+    // קווים
+    ctx.lineWidth = 1;
+    for (var l = 0; l < links.length; l++) {
+      var p1 = proj[links[l][0]], p2 = proj[links[l][1]];
+      var depth = 1 - (p1.z + p2.z) / 2;
+      if (depth < 0.55) continue;
+      ctx.strokeStyle = 'rgba(139, 92, 246,' + (0.06 + depth * 0.12).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+    }
+    // נקודות
+    for (var j = 0; j < N; j++) {
+      var q = proj[j];
+      var d = (1 - q.z) / 2;               // 0 רחוק, 1 קרוב
+      var alpha = 0.16 + d * 0.7;
+      var size2 = 0.7 + d * 2.1;
+      var cyan = j % 7 === 0;
+      ctx.fillStyle = cyan
+        ? 'rgba(34, 211, 238,' + alpha.toFixed(3) + ')'
+        : 'rgba(167, 139, 250,' + alpha.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(q.sx, q.sy, size2 * q.s, 0, 6.2832); ctx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  var raf = null;
+  function start() { if (!raf) raf = requestAnimationFrame(draw); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+  document.documentElement.classList.add('orb-on');
+  if (reduced) {
+    // פריים סטטי אחד בלבד
+    tilt = tiltT; speed = 0;
+    rot = 0.6; draw(); stop();
+  } else {
+    start();
+    document.addEventListener('visibilitychange', function () {
+      document.hidden ? stop() : start();
+    });
+  }
+
+  /* ===== Scroll reveal ===== */
+  var els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var sibs = Array.prototype.filter.call(en.target.parentElement.children, function (c) { return c.classList.contains('reveal'); });
+        en.target.style.transitionDelay = Math.min(sibs.indexOf(en.target) * 70, 280) + 'ms';
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ===== 3D tilt on service cards ===== */
+  if (!reduced && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'rotateY(' + (px * -7) + 'deg) rotateX(' + (py * 7) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    });
+  }
+
+  /* ===== Lead form → WhatsApp ===== */
+  var WA_NUMBER = '972500000000'; // ← החליפו למספר שלכם
+  document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('lf-name');
+    var phone = document.getElementById('lf-phone');
+    var okN = name.value.trim().length > 1;
+    var okP = /^0\d{1,2}[- ]?\d{7}$/.test(phone.value.replace(/\s/g, ''));
+    name.closest('.fld').classList.toggle('bad', !okN);
+    phone.closest('.fld').classList.toggle('bad', !okP);
+    if (!okN) { name.focus(); return; }
+    if (!okP) { phone.focus(); return; }
+    var interest = document.getElementById('lf-int').value;
+    var msg = 'היי! אני ' + name.value.trim() + ' (' + phone.value.trim() + ').\nמעניין אותי: ' + interest + '.\nאשמח לשיחת ייעוץ!';
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
